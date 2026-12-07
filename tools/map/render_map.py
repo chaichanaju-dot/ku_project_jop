@@ -189,7 +189,9 @@ c1 = write_group('01_เล่มรายงาน.md', 'แผนที่ไ�
 c2 = write_group('02_สรุปและบันทึกประกอบการเขียน.md', 'แผนที่ไฟล์ — 02_สรุปและบันทึกประกอบการเขียน/', 'ใช้คู่กับ 00_ภาพรวม.md', ['02_สรุปและบันทึกประกอบการเขียน'])
 c3 = write_group('03_เปเปอร์งานวิจัย.md', 'แผนที่ไฟล์ — 03_เปเปอร์งานวิจัย/', 'ชื่อเรื่องที่แสดงมาจากข้อความหน้าแรกที่ดึงได้ ตรวจกรณีชื่อไฟล์ไม่ตรงเนื้อหาแล้ว (⚑)', ['03_เปเปอร์งานวิจัย'])
 c4 = write_group('04_05_ข้อมูลโค้ดและการทดลอง.md', 'แผนที่ไฟล์ — 04_ภาพและข้อมูลสนาม/ และ 05_โค้ดและการทดลอง/', 'ภาพไม่ได้เปิดดูตามกติกาข้อมูลภาพ · รูป/ป้ายของชุดทดลอง YOLO รอบแรกรวมเป็นกลุ่ม', ['04_ภาพและข้อมูลสนาม', '05_โค้ดและการทดลอง'], condense=('train/images', 'train/labels'))
-c5 = write_group('06_อื่นๆ_ราก_specs_tools.md', 'แผนที่ไฟล์ — ราก, 06_, 07_, specs/, tools/, thai-docx-skill/, .claude/, เล่มใหม่_2026-10-24/', 'ใช้คู่กับ 00_ภาพรวม.md', ['(ราก)', '06_บันทึกงานรายวัน', '07_สำหรับผู้ดูแลและ_Claude', 'specs', 'tools', 'thai-docx-skill', '.claude', 'เล่มใหม่_2026-10-24'])
+_claimed = ['01_เล่มรายงาน', '02_สรุปและบันทึกประกอบการเขียน', '03_เปเปอร์งานวิจัย', '04_ภาพและข้อมูลสนาม', '05_โค้ดและการทดลอง']
+_other_dirs = [dn for dn in groups if not any(dn == q or dn.startswith(q + '/') for q in _claimed)]
+c5 = write_group('06_อื่นๆ_ราก_specs_tools.md', 'แผนที่ไฟล์ — ราก และโฟลเดอร์อื่นนอก 01–05 (06_, 07_, specs/, tools/, thai-docx-skill/, .claude/ และโฟลเดอร์ใหม่ใดๆ)', 'โฟลเดอร์ใหม่ที่ไม่รู้จักถูกรวมไว้ที่นี่อัตโนมัติ', _other_dirs)
 
 # ---- ตรวจความครอบคลุม ----
 grouped_total = c1 + c2 + c3 + c4 + c5
@@ -333,7 +335,12 @@ for path, desc, lvl in TREE:
     else:
         nm = path.split('/')[-1] if lvl else path
         tl.append('%s- `%s/` %d ไฟล์ — %s' % (ind, nm, _cnt(path), desc))
-tl.append('- ราก: CLAUDE.md · PLAN.md · 00_เริ่มตรงนี้.md (เก่า) · docx ความเห็น 25 ต.ค.')
+_rootf = [f['path'] for f in F if '/' not in f['path']]
+tl.append('- ราก (%d ไฟล์): %s%s' % (len(_rootf), ' · '.join((x if len(x) <= 30 else x[:28] + '…') for x in _rootf[:10]), ' · …' if len(_rootf) > 10 else ''))
+_treetops = {q for q, _, l in TREE if q and l == 0}
+_others = [(t, e['n']) for t, e in tops.items() if t != '(ราก)' and t not in _treetops]
+if _others:
+    tl.append('- โฟลเดอร์อื่นที่ไม่อยู่ในรายการข้างบน: ' + ' · '.join('`%s/` %d ไฟล์' % (t, n) for t, n in _others))
 tl.append('- `rawdata/` ภาพโดรน %d ไฟล์ %.0f GB ห้าม git/เปิดภาพ/อัป · `_text_cache/` ข้อความ PDF/docx/pptx ไว้ Grep (ไม่ขึ้น git)' % (rawn, rawb / 1e9))
 tl.append('- ระวัง: PDF สแกน %d ไฟล์ค้นไม่ได้ · ไฟล์ซ้ำทุกไบต์ %d กลุ่ม (รายการเต็มในแผนที่ข้อ 4–5)' % (nscan, ngroups))
 IDX = os.path.join(os.path.dirname(OUT), 'INDEX.md')
