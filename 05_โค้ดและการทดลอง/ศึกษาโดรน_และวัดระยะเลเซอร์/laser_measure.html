@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วัดรอยด้วยเลเซอร์ 4 จุด</title>
+<style>
+:root{--ink:#1c2330;--mute:#5a6475;--line:#e1e4ea;--bg:#f4f5f7;--acc:#285a96}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Leelawadee UI","Sarabun",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
+h1{font-size:27px;margin:0 0 2px}.sub{color:var(--mute);margin:0 0 6px}
+.priv{display:inline-block;background:#e8f4ec;color:#1f6b36;border-radius:6px;padding:2px 10px;font-size:13.5px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+h2{font-size:18px;margin:0 0 10px}h2 .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:26px;font-size:14px;margin-right:8px}
+.drop{border:2px dashed #b8c2d3;border-radius:10px;padding:22px;text-align:center;color:var(--mute);background:#fafbfd;cursor:pointer}
+.drop.on{border-color:var(--acc);background:#eef4fb}.drop b{color:var(--ink)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.thumbs img{height:64px;border-radius:5px;border:1px solid var(--line)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:3px}
+input[type=number],select{font:inherit;padding:7px 9px;border:1px solid #c9d0dc;border-radius:7px;background:#fff;width:120px}
+input[type=range]{width:170px}
+button{font:inherit;padding:8px 14px;border:1px solid #c0c9d8;background:#fff;border-radius:7px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:hover{filter:brightness(.96)}
+.hint{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+#status{margin-top:10px;font-size:14.5px}.ok{color:#1f6b36}.warn{color:#9a3b00}.err{color:#b42318}
+.wrap{position:relative}#view{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#222;touch-action:none;cursor:crosshair}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.card{border-left:6px solid #888;background:#fafbfc;border-radius:8px;padding:10px 12px}
+.card .k{font-size:13px;color:var(--mute)}.card .v{font-size:26px;font-weight:700}.card small{font-size:14px;font-weight:400}.card .i{font-size:13px;color:#6b7587}
+.c1{border-color:#ff8c00}.c2{border-color:#285a96}.c3{border-color:#f2c200}.c4{border-color:#5a9bd0}.c5{border-color:#777}
+.fig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.grid line{stroke:#ececec;stroke-width:.15}.sq{fill:none;stroke:#666;stroke-width:.4;stroke-dasharray:2 1.2}
+.bbox{fill:none;stroke:#777;stroke-width:.35;stroke-dasharray:2.4 1.4}.cl{stroke:#ff8c00;stroke-width:.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wmax{fill:none;stroke:#f2c200;stroke-width:.5}.dot{fill:#e53c3c;stroke:#962020;stroke-width:.2}.t{font-size:2.6px;fill:#333}.bar{stroke:#000;stroke-width:.6}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 10px;border-bottom:1px solid #eceef2;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600}
+.legend{font-size:14.5px;line-height:1.9}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px}
+ul.f{margin:0;padding-left:20px}ul.f li{margin:4px 0;color:#9a3b00}ul.f li.good{color:#1f6b36}
+.note{font-size:13.5px;color:var(--mute);line-height:1.7}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+canvas.rect{max-width:100%;border-radius:6px;margin-top:8px}details summary{cursor:pointer;font-weight:600}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}.fig{grid-template-columns:1fr}}
+@media print{body{background:#fff}section:not(#results){display:none}.acts{display:none}#results{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>วัดรอยด้วยเลเซอร์ 4 จุด</h1>
+<p class="sub">อัปโหลดภาพที่มีจุดเลเซอร์ 4 จุดเป็นมุมสี่เหลี่ยม → ใส่ความกว้าง/ความสูงจริง → ได้สเกล และขนาดของรอย (ยาว/กว้าง/พื้นที่)</p>
+<span class="priv">ประมวลผลในเครื่องของคุณทั้งหมด — ไม่อัปโหลดรูปไปที่ใด ไม่ใช้อินเทอร์เน็ต</span>
+
+<section>
+<h2><span class="n">1</span>ภาพ</h2>
+<div class="drop" id="drop"><b>ลากรูปมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</b><br>
+ภาพ <b>1 ใบ</b> ที่เห็นเลเซอร์ครบ 4 จุด &nbsp;หรือ&nbsp; ภาพ <b>4 ใบ</b> กล้องนิ่ง เลเซอร์ทีละจุด (ระบบเลือกโหมดให้เอง)</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbs"></div>
+</section>
+
+<section>
+<h2><span class="n">2</span>ขนาดจริงของสี่เหลี่ยมเลเซอร์</h2>
+<div class="row">
+ <div><label for="w">กว้าง (แนวนอน)</label><input type="number" id="w" value="2.5" min="0.01" step="any"></div>
+ <div><label for="h">สูง (แนวตั้ง)</label><input type="number" id="h" value="2.5" min="0.01" step="any"></div>
+ <div><label for="unit">หน่วย</label><select id="unit"><option value="in">นิ้ว</option><option value="mm">มม.</option><option value="cm">ซม.</option></select></div>
+ <div><label for="color">สีเลเซอร์</label><select id="color"><option value="auto">อัตโนมัติ</option><option value="red">แดง</option><option value="green">เขียว</option></select></div>
+</div>
+<p class="hint">วัดระยะระหว่างจุดเลเซอร์บนผิวจริง (จุดกึ่งกลางถึงกึ่งกลาง) ใช้ค่านี้เป็นไม้บรรทัดของภาพ · ใส่ไม่เท่ากันได้ ถ้าจุดเรียงเป็นสี่เหลี่ยมผืนผ้า</p>
+<details style="margin-top:10px"><summary>ตัวเลือกเพิ่มเติม</summary>
+<div class="row" style="margin-top:10px">
+ <div><label for="markmode">รอยที่จะวัด</label><select id="markmode"><option value="dark">เข้มกว่าพื้น (ปากกา/รอยดำ)</option><option value="light">สว่างกว่าพื้น</option></select></div>
+ <div><label for="dark">ความไวในการแยกรอย <span id="darkv">85</span>%</label><input type="range" id="dark" min="50" max="98" value="85"></div>
+ <div><label for="top">ตัดแถบบนออก (%)</label><input type="number" id="top" value="0" min="0" max="45" step="0.1"></div>
+ <div><label for="bottom">ตัดแถบล่างออก (%)</label><input type="number" id="bottom" value="0" min="0" max="45" step="0.1"></div>
+</div>
+<p class="hint">ตัดแถบ: ใช้กับสกรีนช็อตที่มีแถบเวลา/ปุ่มของโทรศัพท์ (เช่น บน 10.8 ล่าง 23.5)</p></details>
+<div id="status" class="hint">ยังไม่ได้เลือกภาพ</div>
+</section>
+
+<section id="viewsec" hidden>
+<h2><span class="n">3</span>ตรวจจุดที่หาเจอ</h2>
+<div class="wrap"><canvas id="view"></canvas></div>
+<p class="hint"><b>ลากจุดสีแดง</b>ได้ถ้าตำแหน่งไม่ตรงกลางจุดเลเซอร์ · <b>คลิกที่รอย</b>เพื่อเลือกก้อนที่ต้องการวัด (ก้อนที่เลือก = สีน้ำเงิน, ก้อนอื่น = สีเหลือง)</p>
+<div class="acts"><button id="resetpts">ค้นหาจุดใหม่อัตโนมัติ</button></div>
+</section>
+
+<section id="results" hidden>
+<h2><span class="n">4</span>ผลลัพธ์</h2>
+<div id="resbody"></div>
+<div class="acts" id="resacts">
+ <button class="pri" id="dlsvg">ดาวน์โหลดแบบวาด (SVG)</button><button id="dlpng">ดาวน์โหลดแบบวาด (PNG)</button>
+ <button id="dljson">ดาวน์โหลดผล (JSON)</button><button id="prt">พิมพ์ / บันทึกเป็น PDF</button>
+</div>
+</section>
+
+<p class="note">ข้อสมมติ: จุดเลเซอร์ 4 จุดและรอยอยู่บนระนาบเดียวกัน ผิวไม่โค้ง · จุดทั้งสี่เป็นมุมของสี่เหลี่ยมที่คุณระบุจริง (ลำแสงขนานกัน) · ตัวเลขยังไม่เทียบกับไม้บรรทัด · ความยาวรอยโค้งประมาณจากเส้นกลาง คลาดได้ราว ±5% (บนรอยจริงที่ทดสอบ วิธีโครงกระดูกสองแบบให้ 48.0 กับ 50.2 มม.) · ธงเตือนใช้เกณฑ์ที่ตั้งเอง ไม่ใช่มาตรฐาน ·
+<a href="#" id="selftestlink">ทดสอบตัวโปรแกรม</a></p>
+<pre id="selftestOut" class="note" style="white-space:pre-wrap"></pre>
+</main>
+<script type="application/json" id="resultJson"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const INCH = 25.4, MAXPROC = 2200, SPREAD_WARN = 0.10, MIN_WIDTH_PX = 3;
+const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f4 = x => x.toFixed(4);
+
+/* ============ เรขาคณิต ============ */
+function solveLinear(A, b) {
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
+    if (Math.abs(M[p][i]) < 1e-12) return null;
+    [M[i], M[p]] = [M[p], M[i]];
+    for (let r = i + 1; r < n; r++) { const f = M[r][i] / M[i][i]; for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c]; }
+  }
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let c = i + 1; c < n; c++) s -= M[i][c] * x[c]; x[i] = s / M[i][i]; }
+  return x;
+}
+function homography(src, dst) {
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  const h = solveLinear(A, b);
+  return h && [...h, 1];
+}
+function applyH(H, x, y) { const w = H[6] * x + H[7] * y + H[8]; return [(H[0] * x + H[1] * y + H[2]) / w, (H[3] * x + H[4] * y + H[5]) / w]; }
+/* สเกลเฉพาะที่ (มม. ต่อพิกเซลภาพ) = รากของ |det J| ของการแปลงภาพ -> ระนาบมม. */
+function localScale(H, pt, pxmm) {
+  const f = (x, y) => { const q = applyH(H, x, y); return [q[0] / pxmm, q[1] / pxmm]; };
+  const a = f(pt[0] + 1, pt[1]), b = f(pt[0] - 1, pt[1]), c = f(pt[0], pt[1] + 1), d = f(pt[0], pt[1] - 1);
+  const jx = [(a[0] - b[0]) / 2, (a[1] - b[1]) / 2], jy = [(c[0] - d[0]) / 2, (c[1] - d[1]) / 2];
+  return Math.sqrt(Math.abs(jx[0] * jy[1] - jx[1] * jy[0]));
+}
+function orderPts(pts) {
+  const cx = pts.reduce((s, p) => s + p[0], 0) / 4, cy = pts.reduce((s, p) => s + p[1], 0) / 4;
+  const s = [...pts].sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  let k = 0;
+  for (let i = 1; i < 4; i++) if (s[i][0] + s[i][1] < s[k][0] + s[k][1]) k = i;
+  return [0, 1, 2, 3].map(i => s[(i + k) % 4]);
+}
+function quadInfo(P) {
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const sides = [0, 1, 2, 3].map(i => d(P[i], P[(i + 1) % 4]));
+  let pos = 0, neg = 0; const ang = [];
+  for (let i = 0; i < 4; i++) {
+    const a = P[i], b = P[(i + 1) % 4], c = P[(i + 2) % 4];
+    const cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (cr > 0) pos++; else neg++;
+    const v1 = [P[(i + 3) % 4][0] - P[i][0], P[(i + 3) % 4][1] - P[i][1]], v2 = [b[0] - a[0], b[1] - a[1]];
+    ang.push(Math.acos(Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) + 1e-9)))) * 180 / Math.PI);
+  }
+  return { sides, convex: pos === 4 || neg === 4, angles: ang };
+}
+function diagCenter(P) { /* จุดตัดของเส้นทแยง P0–P2 กับ P1–P3 */
+  const [a, c, b, d] = [P[0], P[2], P[1], P[3]];
+  const A = [[c[0] - a[0], -(d[0] - b[0])], [c[1] - a[1], -(d[1] - b[1])]], r = [b[0] - a[0], b[1] - a[1]];
+  const det = A[0][0] * A[1][1] - A[0][1] * A[1][0], t = (r[0] * A[1][1] - A[0][1] * r[1]) / det;
+  return [a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])];
+}
+function fillPoly(P, w, h) {
+  const m = new Uint8Array(w * h);
+  const ys = P.map(p => p[1]), y0 = Math.max(0, Math.floor(Math.min(...ys))), y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)));
+  for (let y = y0; y <= y1; y++) {
+    const xs = [];
+    for (let i = 0; i < 4; i++) {
+      const a = P[i], b = P[(i + 1) % 4];
+      if ((a[1] <= y && b[1] > y) || (b[1] <= y && a[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+    }
+    xs.sort((p, q) => p - q);
+    for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.max(0, Math.ceil(xs[k])); x <= Math.min(w - 1, Math.floor(xs[k + 1])); x++) m[y * w + x] = 1;
+  }
+  return m;
+}
+
+/* ============ ภาพ/สี/ส่วนประกอบเชื่อมต่อ ============ */
+function colorMask(img, color) {
+  const { data, width: w, height: h } = img, m = new Uint8Array(w * h);
+  for (let i = 0, p = 0; i < w * h; i++, p += 4) {
+    const r = data[p], g = data[p + 1], b = data[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!d) continue;
+    const s = d / mx, v = mx / 255;
+    if (s < 0.31 || v < 0.58) continue;
+    let hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh *= 60; if (hh < 0) hh += 360;
+    if (color === 'red') { if ((hh <= 20 || hh >= 330) && s >= 0.39 && v >= 0.59) m[i] = 1; }
+    else if (hh >= 70 && hh <= 170 && s >= 0.31 && v >= 0.78) m[i] = 1;
+  }
+  return m;
+}
+function morph(m, w, h, r, wantMax) {
+  const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = wantMax ? 0 : 1;
+    for (let k = -r; k <= r; k++) { const xx = x + k; const q = xx < 0 || xx >= w ? (wantMax ? 0 : 0) : m[y * w + xx]; if (wantMax ? q : !q) { v = wantMax ? 1 : 0; break; } }
+    tmp[y * w + x] = v;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = wantMax ? 0 : 1;
+    for (let k = -r; k <= r; k++) { const yy = y + k; const q = yy < 0 || yy >= h ? 0 : tmp[yy * w + x]; if (wantMax ? q : !q) { v = wantMax ? 1 : 0; break; } }
+    out[y * w + x] = v;
+  }
+  return out;
+}
+const openMask = (m, w, h, r) => morph(morph(m, w, h, r, false), w, h, r, true);
+function components(m, w, h) {
+  const lab = new Int32Array(w * h), stats = [null], stack = new Int32Array(w * h);
+  let n = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (!m[i] || lab[i]) continue;
+    n++; let sp = 0, area = 0, sx = 0, sy = 0; stack[sp++] = i; lab[i] = n;
+    while (sp) {
+      const j = stack[--sp], x = j % w, y = (j / w) | 0; area++; sx += x; sy += y;
+      if (x > 0 && m[j - 1] && !lab[j - 1]) { lab[j - 1] = n; stack[sp++] = j - 1; }
+      if (x < w - 1 && m[j + 1] && !lab[j + 1]) { lab[j + 1] = n; stack[sp++] = j + 1; }
+      if (y > 0 && m[j - w] && !lab[j - w]) { lab[j - w] = n; stack[sp++] = j - w; }
+      if (y < h - 1 && m[j + w] && !lab[j + w]) { lab[j + w] = n; stack[sp++] = j + w; }
+    }
+    stats.push({ id: n, area, cx: sx / area, cy: sy / area });
+  }
+  return { lab, stats: stats.slice(1) };
+}
+/* จุดกลางแกนสว่างของจุดเลเซอร์ (ทุกช่องสีสว่าง) ในรัศมี r — แสงฟุ้งแดงไม่สมมาตร จึงไม่ใช้ศูนย์กลางของกลุ่มสี */
+function refineCore(img, cx, cy, r) {
+  const { data, width: w, height: h } = img;
+  const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(w - 1, Math.ceil(cx + r)), y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(h - 1, Math.ceil(cy + r));
+  let mx = -1;
+  const val = (x, y) => { const p = (y * w + x) * 4; return Math.min(data[p], data[p + 1], data[p + 2]); };
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) mx = Math.max(mx, val(x, y));
+  let sw = 0, sx = 0, sy = 0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    if ((x - cx) ** 2 + (y - cy) ** 2 > r * r) continue;
+    const v = val(x, y); if (v < mx - 15) continue;
+    const wt = v - (mx - 15) + 1; sw += wt; sx += x * wt; sy += y * wt;
+  }
+  return [sx / sw, sy / sw];
+}
+
+/* ============ ขั้นหาจุดเลเซอร์ ============ */
+function findDotsColor(img, color, ratio) {
+  const w = img.width, h = img.height, f = w / 869;
+  let best = null;
+  for (const col of color === 'auto' ? ['red', 'green'] : [color]) {
+    const m = openMask(colorMask(img, col), w, h, 1);
+    const { stats } = components(m, w, h);
+    const minA = Math.max(12, 30 * f * f);
+    const blobs = stats.filter(s => s.area >= minA).sort((a, b) => b.area - a.area).slice(0, 8);
+    if (blobs.length < 4) continue;
+    for (let a = 0; a < blobs.length; a++) for (let b = a + 1; b < blobs.length; b++) for (let c = b + 1; c < blobs.length; c++) for (let d = c + 1; d < blobs.length; d++) {
+      const comb = [blobs[a], blobs[b], blobs[c], blobs[d]];
+      const P = orderPts(comb.map(s => [s.cx, s.cy])), q = quadInfo(P);
+      if (!q.convex) continue;
+      const mr = (q.sides[0] + q.sides[2]) / (q.sides[1] + q.sides[3]);
+      const aspect = Math.min(Math.abs(Math.log(mr / ratio)), Math.abs(Math.log(mr * ratio)));
+      const areas = comb.map(s => s.area), angDev = q.angles.reduce((s, x) => s + Math.abs(x - 90), 0) / 4 / 90;
+      const score = aspect + 0.5 * angDev + 0.1 * Math.log(Math.max(...areas) / Math.min(...areas));
+      if (!best || score < best.score) best = { score, col, comb };
+    }
+  }
+  if (!best) return null;
+  const pts = best.comb.map(s => refineCore(img, s.cx, s.cy, Math.min(120 * f, Math.max(12 * f, 0.5 * Math.sqrt(s.area / Math.PI)))));
+  return { pts: orderPts(pts), color: best.col };
+}
+function median4(imgs) {
+  const { width: w, height: h } = imgs[0], out = new ImageData(w, h), D = imgs.map(i => i.data), n = w * h * 4;
+  for (let p = 0; p < n; p += 4) {
+    for (let c = 0; c < 3; c++) {
+      const a = D[0][p + c], b = D[1][p + c], cc = D[2][p + c], d = D[3][p + c];
+      const lo1 = Math.min(a, b), hi1 = Math.max(a, b), lo2 = Math.min(cc, d), hi2 = Math.max(cc, d);
+      out.data[p + c] = (Math.max(lo1, lo2) + Math.min(hi1, hi2)) / 2;
+    }
+    out.data[p + 3] = 255;
+  }
+  return out;
+}
+function grayOf(img) { const { data, width: w, height: h } = img, g = new Float32Array(w * h); for (let i = 0, p = 0; i < w * h; i++, p += 4) g[i] = .299 * data[p] + .587 * data[p + 1] + .114 * data[p + 2]; return g; }
+function estimateShift(g0, gk, w, h) {
+  const R = 6, step = 4, mg = 12, cost = {};
+  const sad = (dx, dy) => { let s = 0, n = 0; for (let y = mg; y < h - mg; y += step) for (let x = mg; x < w - mg; x += step) { s += Math.abs(g0[y * w + x] - gk[(y + dy) * w + x + dx]); n++; } return s / n; };
+  let best = [0, 0], bc = Infinity;
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const c = sad(dx, dy); cost[dx + ',' + dy] = c; if (c < bc) { bc = c; best = [dx, dy]; } }
+  const para = (m, c, p) => { const d = m - 2 * c + p; return d > 1e-9 ? 0.5 * (m - p) / d : 0; };
+  const cx = cost[best[0] + ',' + best[1]], ox = Math.abs(best[0]) < R ? para(cost[(best[0] - 1) + ',' + best[1]], cx, cost[(best[0] + 1) + ',' + best[1]]) : 0;
+  const oy = Math.abs(best[1]) < R ? para(cost[best[0] + ',' + (best[1] - 1)], cx, cost[best[0] + ',' + (best[1] + 1)]) : 0;
+  return [best[0] + ox, best[1] + oy];
+}
+function shiftImage(img, dx, dy) { /* out(x,y) = img(x+dx, y+dy) */
+  const { data, width: w, height: h } = img, out = new ImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const sx = Math.min(w - 1.001, Math.max(0, x + dx)), sy = Math.min(h - 1.001, Math.max(0, y + dy));
+    const x0 = Math.floor(sx), y0 = Math.floor(sy), fx = sx - x0, fy = sy - y0, p = (y * w + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      const a = data[(y0 * w + x0) * 4 + c], b = data[(y0 * w + x0 + 1) * 4 + c], cc = data[((y0 + 1) * w + x0) * 4 + c], d = data[((y0 + 1) * w + x0 + 1) * 4 + c];
+      out.data[p + c] = a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + cc * (1 - fx) * fy + d * fx * fy;
+    }
+    out.data[p + 3] = 255;
+  }
+  return out;
+}
+function boxBlur(a, w, h, r) {
+  const t = new Float32Array(w * h), o = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { let s = 0; for (let x = -r; x <= r; x++) s += a[y * w + Math.min(w - 1, Math.max(0, x))]; for (let x = 0; x < w; x++) { t[y * w + x] = s; s += a[y * w + Math.min(w - 1, x + r + 1)] - a[y * w + Math.max(0, x - r)]; } }
+  for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y <= r; y++) s += t[Math.min(h - 1, Math.max(0, y)) * w + x]; for (let y = 0; y < h; y++) { o[y * w + x] = s; s += t[Math.min(h - 1, y + r + 1) * w + x] - t[Math.max(0, y - r) * w + x]; } }
+  return o;
+}
+function dotsFromFrames(imgs) {
+  const w = imgs[0].width, h = imgs[0].height, f = w / 869;
+  if (imgs.some(i => i.width !== w || i.height !== h)) return { error: 'ภาพทั้ง 4 ใบต้องมีขนาดเท่ากัน (ถ่ายด้วยกล้องเดิม ตั้งค่าเดิม)' };
+  const g = imgs.map(grayOf), aligned = [imgs[0]], shifts = [[0, 0]];
+  for (let k = 1; k < 4; k++) {
+    const s = estimateShift(g[0], g[k], w, h); shifts.push(s);
+    aligned.push(Math.abs(s[0]) > 0.3 || Math.abs(s[1]) > 0.3 ? shiftImage(imgs[k], s[0], s[1]) : imgs[k]);
+  }
+  const bg = median4(aligned), pts = [];
+  for (const a of aligned) {
+    const d = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < w * h; i++, p += 4) d[i] = Math.max(a.data[p] - bg.data[p], a.data[p + 1] - bg.data[p + 1], a.data[p + 2] - bg.data[p + 2]);
+    const R = Math.max(4, Math.round(12 * f)), sm = boxBlur(boxBlur(d, w, h, R), w, h, R);
+    let bi = 0; for (let i = 1; i < w * h; i++) if (sm[i] > sm[bi]) bi = i;
+    pts.push(refineCore(a, bi % w, (bi / w) | 0, Math.max(20, 45 * f)));
+  }
+  return { pts: orderPts(pts), bg, shifts };
+}
+function detect(imgs, P0) {
+  const flags = [];
+  if (imgs.length === 4) {
+    const r = dotsFromFrames(imgs); if (r.error) return r;
+    if (Math.max(...r.shifts.map(s => Math.max(Math.abs(s[0]), Math.abs(s[1])))) > 3) flags.push('กล้องขยับระหว่างภาพมากกว่า 3 พิกเซล — ตำแหน่งจุดอาจคลาด');
+    return { mode: 'frames', base: r.bg, pts: r.pts, color: null, flags };
+  }
+  if (imgs.length === 1) {
+    const r = findDotsColor(imgs[0], P0.color, P0.Wmm / P0.Hmm);
+    if (!r) return { error: 'หาจุดเลเซอร์ครบ 4 จุดไม่เจอ — ลองเลือกสีเลเซอร์เอง หรืออัปโหลด 4 ภาพแบบเลเซอร์ทีละจุด (หรือลากจุดเองหลังเลือกสี)' };
+    return { mode: 'single', base: imgs[0], pts: r.pts, color: r.color, flags };
+  }
+  return { error: 'ใส่ภาพ 1 ใบ (เห็นครบ 4 จุด) หรือ 4 ใบ (เลเซอร์ทีละจุด) เท่านั้น' };
+}
+
+/* ============ ขั้นวัดรอย ============ */
+function segmentMark(base, P, P0) {
+  const w = base.width, h = base.height;
+  const bx0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[0])))), bx1 = Math.min(w - 1, Math.ceil(Math.max(...P.map(p => p[0]))));
+  const by0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[1])))), by1 = Math.min(h - 1, Math.ceil(Math.max(...P.map(p => p[1]))));
+  const cw = bx1 - bx0 + 1, ch = by1 - by0 + 1, Q = P.map(p => [p[0] - bx0, p[1] - by0]);
+  const inside = fillPoly(Q, cw, ch), gray = new Uint8Array(cw * ch), hist = new Uint32Array(256);
+  let nIn = 0;
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+    const p = ((y + by0) * w + x + bx0) * 4, g = Math.round(.299 * base.data[p] + .587 * base.data[p + 1] + .114 * base.data[p + 2]);
+    gray[y * cw + x] = g; if (inside[y * cw + x]) { hist[g]++; nIn++; }
+  }
+  let acc = 0, med = 0; for (let g = 0; g < 256; g++) { acc += hist[g]; if (acc >= nIn / 2) { med = g; break; } }
+  const m = new Uint8Array(cw * ch), thr = P0.bright ? med / P0.darkFrac : P0.darkFrac * med;
+  for (let i = 0; i < cw * ch; i++) m[i] = inside[i] && (P0.bright ? gray[i] > thr : gray[i] < thr) ? 1 : 0;
+  const f = w / 869, mo = openMask(m, cw, ch, Math.max(2, Math.round(2 * f)));
+  const { lab, stats } = components(mo, cw, ch);
+  const cands = stats.filter(s => s.area >= 20 * f * f).sort((a, b) => b.area - a.area).slice(0, 6);
+  if (!cands.length) return { none: true, med, thr };
+  let chosen = cands[0];
+  if (P0.pickPt) { const px = Math.round(P0.pickPt[0] - bx0), py = Math.round(P0.pickPt[1] - by0); if (px >= 0 && py >= 0 && px < cw && py < ch && lab[py * cw + px]) { const c = cands.find(s => s.id === lab[py * cw + px]); if (c) chosen = c; } }
+  const core = morph(inside, cw, ch, 3, false); let touches = false;
+  for (let i = 0; i < cw * ch; i++) if (lab[i] === chosen.id && !core[i]) { touches = true; break; }
+  return { bx0, by0, cw, ch, lab, cands, chosen, touches, med, thr };
+}
+function warpMask(seg, Hinv, pw, ph) {
+  const out = new Uint8Array(pw * ph), { bx0, by0, cw, ch, lab, chosen } = seg;
+  const at = (x, y) => (x < 0 || y < 0 || x >= cw || y >= ch) ? 0 : (lab[y * cw + x] === chosen.id ? 1 : 0);
+  for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+    const [u, v] = applyH(Hinv, x, y), ux = u - bx0, vy = v - by0, x0 = Math.floor(ux), y0 = Math.floor(vy), fx = ux - x0, fy = vy - y0;
+    const val = at(x0, y0) * (1 - fx) * (1 - fy) + at(x0 + 1, y0) * fx * (1 - fy) + at(x0, y0 + 1) * (1 - fx) * fy + at(x0 + 1, y0 + 1) * fx * fy;
+    if (val > 0.5) out[y * pw + x] = 1;
+  }
+  return out;
+}
+function edt(b, w, h) {
+  const INF = 1e12, f = new Float64Array(w * h), out = new Float64Array(w * h), n = Math.max(w, h);
+  const v = new Int32Array(n), z = new Float64Array(n + 1), col = new Float64Array(n), res = new Float64Array(n);
+  const dt1 = (len) => {
+    let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1; q < len; q++) {
+      let s = ((col[q] + q * q) - (col[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      while (s <= z[k]) { k--; s = ((col[q] + q * q) - (col[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+      k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+    }
+    k = 0;
+    for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; res[q] = (q - v[k]) * (q - v[k]) + col[v[k]]; }
+  };
+  for (let i = 0; i < w * h; i++) f[i] = b[i] ? INF : 0;
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) col[y] = f[y * w + x]; dt1(h); for (let y = 0; y < h; y++) out[y * w + x] = res[y]; }
+  for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) col[x] = out[y * w + x]; dt1(w); for (let x = 0; x < w; x++) out[y * w + x] = res[x]; }
+  return out;
+}
+function thin(b, w, h) { /* Zhang–Suen */
+  let changed = true; const del = [];
+  while (changed) {
+    changed = false;
+    for (let pass = 0; pass < 2; pass++) {
+      del.length = 0;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x; if (!b[i]) continue;
+        const p2 = b[i - w], p3 = b[i - w + 1], p4 = b[i + 1], p5 = b[i + w + 1], p6 = b[i + w], p7 = b[i + w - 1], p8 = b[i - 1], p9 = b[i - w - 1];
+        const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9; if (B < 2 || B > 6) continue;
+        const seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2]; let A = 0; for (let k = 0; k < 8; k++) if (!seq[k] && seq[k + 1]) A++;
+        if (A !== 1) continue;
+        if (pass === 0) { if (p2 * p4 * p6 || p4 * p6 * p8) continue; } else if (p2 * p4 * p8 || p2 * p6 * p8) continue;
+        del.push(i);
+      }
+      for (const i of del) b[i] = 0;
+      if (del.length) changed = true;
+    }
+  }
+}
+function dijkstra(adj, n, src) {
+  const dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), heap = [[0, src]]; dist[src] = 0;
+  const push = (it) => { heap.push(it); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { let l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+  heap.length = 0; push([0, src]);
+  while (heap.length) { const [d, u] = pop(); if (d > dist[u]) continue; for (const [v, wt] of adj[u]) if (d + wt < dist[v]) { dist[v] = d + wt; prev[v] = u; push([dist[v], v]); } }
+  return { dist, prev };
+}
+function hull(pts) {
+  pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function minAreaRect(pts) {
+  const H = hull(pts); let best = null;
+  for (let i = 0; i < H.length; i++) {
+    const a = H[i], b = H[(i + 1) % H.length], th = Math.atan2(b[1] - a[1], b[0] - a[0]), c = Math.cos(-th), s = Math.sin(-th);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const p of H) { const x = p[0] * c - p[1] * s, y = p[0] * s + p[1] * c; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const area = (x1 - x0) * (y1 - y0);
+    if (!best || area < best.area) {
+      const back = (x, y) => [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)];
+      best = { area, long: Math.max(x1 - x0, y1 - y0), short: Math.min(x1 - x0, y1 - y0), corners: [back(x0, y0), back(x1, y0), back(x1, y1), back(x0, y1)] };
+    }
+  }
+  return best;
+}
+function pct(arr, q) { const s = Float64Array.from(arr).sort(), i = q * (s.length - 1), a = Math.floor(i), b = Math.ceil(i); return s[a] + (s[b] - s[a]) * (i - a); }
+function measureMask(pm, pw, ph, pxmm) {
+  let x0 = pw, y0 = ph, x1 = -1, y1 = -1, n = 0, sx = 0, sy = 0;
+  for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) if (pm[y * pw + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; n++; sx += x; sy += y; }
+  if (n < 30) return null;
+  const pad = 2, cw = x1 - x0 + 1 + 2 * pad, ch = y1 - y0 + 1 + 2 * pad, b = new Uint8Array(cw * ch);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) b[(y - y0 + pad) * cw + x - x0 + pad] = pm[y * pw + x];
+  const d2 = edt(b, cw, ch), sk = b.slice(); thin(sk, cw, ch);
+  const id = new Int32Array(cw * ch).fill(-1), nodes = [];
+  for (let i = 0; i < cw * ch; i++) if (sk[i]) { id[i] = nodes.length; nodes.push(i); }
+  if (nodes.length < 2) return null;
+  const adj = nodes.map(i => { const x = i % cw, y = (i / cw) | 0, l = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const j = (y + dy) * cw + x + dx; if (id[j] >= 0) l.push([id[j], dx && dy ? Math.SQRT2 : 1]); } return l; });
+  const far = (d) => { let m = 0; for (let i = 1; i < d.length; i++) if (isFinite(d[i]) && d[i] > d[m]) m = i; return m; };
+  const A = far(dijkstra(adj, nodes.length, 0).dist), { dist, prev } = dijkstra(adj, nodes.length, A), B2 = far(dist);
+  const path = []; for (let k = B2; k >= 0; k = prev[k]) path.push(k);
+  path.reverse();
+  const pxy = path.map(k => [nodes[k] % cw + x0 - pad, ((nodes[k] / cw) | 0) + y0 - pad]);
+  const wp = path.map(k => Math.max(0, 2 * Math.sqrt(d2[nodes[k]]) - 1) / pxmm), area = n / pxmm ** 2;
+  /* ความยาว = เส้นกลางที่ทำให้เรียบ (ตัดอคติของโซ่พิกเซล 8 ทิศ) + ส่วนที่โครงกระดูกหดจากปลายเข้ามา (ระยะถึงขอบที่จุดปลายแต่ละข้าง) = ปลายถึงปลาย */
+  const SM = 4, sm0 = pxy.map((_, i) => { let sx = 0, sy = 0, c = 0; for (let j = -SM; j <= SM; j++) { const k = i + j; if (k < 0 || k >= pxy.length) continue; sx += pxy[k][0]; sy += pxy[k][1]; c++; } return [sx / c, sy / c]; });
+  sm0[0] = pxy[0]; sm0[sm0.length - 1] = pxy[pxy.length - 1];
+  let lenSk = 0; for (let i = 1; i < sm0.length; i++) lenSk += Math.hypot(sm0[i][0] - sm0[i - 1][0], sm0[i][1] - sm0[i - 1][1]);
+  const rEnd = k => Math.max(0, Math.sqrt(d2[nodes[k]]) - 0.5), ext = (rEnd(path[0]) + rEnd(path[path.length - 1])) / pxmm;
+  lenSk /= pxmm; const length = lenSk + ext;
+  const bd = []; for (let y = 1; y < ch - 1; y++) for (let x = 1; x < cw - 1; x++) { const i = y * cw + x; if (b[i] && (!b[i - 1] || !b[i + 1] || !b[i - cw] || !b[i + cw])) bd.push([x + x0 - pad, y + y0 - pad]); }
+  const rc = minAreaRect(bd), kmax = wp.indexOf(Math.max(...wp));
+  return { length_mm: length, length_skel_mm: lenSk, ext_mm: ext, area_mm2: area, w_p95_mm: pct(wp, .95), w_max_mm: Math.max(...wp), w_mean_mm: area / length, w_median_mm: pct(wp, .5),
+    box_long_mm: rc.long / pxmm, box_short_mm: rc.short / pxmm, box: rc.corners, path: pxy, kmax, cx: sx / n, cy: sy / n };
+}
+function measure(det, pts, P0) {
+  const flags = [...det.flags], base = det.base;
+  const P = orderPts(pts), q = quadInfo(P);
+  if (!q.convex) return { error: '4 จุดไม่เป็นสี่เหลี่ยมนูน — ลากจุดให้ตรงกลางจุดเลเซอร์แต่ละจุด' };
+  let Wm = P0.Wmm, Hm = P0.Hmm, swapped = false;
+  const mr = (q.sides[0] + q.sides[2]) / (q.sides[1] + q.sides[3]);
+  if (Math.abs(Math.log(Wm / Hm)) > 0.1 && Math.abs(Math.log(mr * Wm / Hm)) < Math.abs(Math.log(mr / (Wm / Hm)))) { [Wm, Hm] = [Hm, Wm]; swapped = true; flags.push('ภาพหมุน — สลับกว้าง/สูงให้อัตโนมัติ (จุดแรกค่อนบนซ้ายของภาพ แนวนอนในภาพ = ' + f1(Wm) + ' มม.)'); }
+  const L = [Wm, Hm, Wm, Hm], sc = q.sides.map((s, i) => L[i] / s), meanSc = sc.reduce((a, b) => a + b, 0) / 4, spread = (Math.max(...sc) - Math.min(...sc)) / meanSc;
+  if (spread > SPREAD_WARN) flags.push(`สเกลต่อด้านต่างกัน ${f1(100 * spread)}% (> ${100 * SPREAD_WARN}%) — กล้องเอียงมาก หรือจุดไม่ได้เป็นสี่เหลี่ยมตามขนาดที่ใส่ (ลำแสงไม่ขนาน/ชี้มือ/ใส่ขนาดผิด)`);
+  const mm = Math.max(Wm, Hm), margin = 0.4 * mm;
+  let pxmm = Math.min(20, Math.max(2, 1 / meanSc)); pxmm = Math.min(pxmm, 1100 / (mm * 1.8));
+  const pw = Math.ceil((Wm + 2 * margin) * pxmm), ph = Math.ceil((Hm + 2 * margin) * pxmm), m0 = margin * pxmm, sW = Wm * pxmm, sH = Hm * pxmm;
+  const dst = [[m0, m0], [m0 + sW, m0], [m0 + sW, m0 + sH], [m0, m0 + sH]];
+  const H = homography(P, dst), Hinv = homography(dst, P);
+  if (!H || !Hinv) return { error: 'คำนวณโฮโมกราฟีไม่ได้ (จุดเรียงซ้อนกัน/อยู่ในเส้นตรง)' };
+  const ctr = diagCenter(P);
+  const res = { mode: det.mode, color: det.color, Wm, Hm, swapped, dots: P, quad: q, sides_scale: sc, spread, flags, pxmm, margin, pw, ph, H, Hinv,
+    scale: { center: localScale(H, ctr, pxmm), corners: P.map(p => localScale(H, p, pxmm)), mean_sides: meanSc }, center_img: ctr, mark: null };
+  const seg = segmentMark(base, P, P0); res.seg = seg;
+  if (seg.none) { flags.push('ไม่พบรอยในสี่เหลี่ยม — ลองปรับ "ความไวในการแยกรอย" หรือเปลี่ยน "รอยที่จะวัด"'); return res; }
+  const pm = warpMask(seg, Hinv, pw, ph); res.planeMask = pm;
+  const mk = measureMask(pm, pw, ph, pxmm);
+  if (!mk) { flags.push('รอยเล็กเกินจะวัด'); return res; }
+  mk.offset_x_mm = mk.cx / pxmm - margin - Wm / 2; mk.offset_y_mm = mk.cy / pxmm - margin - Hm / 2;
+  const sLocal = localScale(H, [seg.chosen.cx + seg.bx0, seg.chosen.cy + seg.by0], pxmm);
+  mk.w_p95_px_orig = mk.w_p95_mm / sLocal / (P0.procScale || 1); mk.w_p95_px = mk.w_p95_mm / sLocal;
+  if (mk.w_p95_px_orig < MIN_WIDTH_PX) flags.push(`ความกว้างรอย (P95) ในภาพเดิมราว ${f1(mk.w_p95_px_orig)} พิกเซล (< ${MIN_WIDTH_PX}) — วัดไม่น่าเชื่อถือ`);
+  if (seg.touches) flags.push('รอยชนขอบสี่เหลี่ยม — อาจยาวเกินกรอบ ความยาวที่วัดอาจสั้นกว่าจริง');
+  if (seg.cands.length > 1) flags.push(`พบก้อนเข้มในสี่เหลี่ยม ${seg.cands.length} ก้อน (เลือกก้อนที่ใหญ่สุด) — คลิกที่รอยจริงบนภาพเพื่อเลือกก้อนอื่น`);
+  res.mark = mk; return res;
+}
+
+/* ============ แสดงผล ============ */
+function warpRGB(base, Hinv, pw, ph) {
+  const out = new ImageData(pw, ph), { data, width: w, height: h } = base;
+  for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+    const [u, v] = applyH(Hinv, x, y), p = (y * pw + x) * 4;
+    if (u < 0 || v < 0 || u >= w - 1 || v >= h - 1) { out.data[p] = out.data[p + 1] = out.data[p + 2] = 235; out.data[p + 3] = 255; continue; }
+    const x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0;
+    for (let c = 0; c < 3; c++) out.data[p + c] = data[(y0 * w + x0) * 4 + c] * (1 - fx) * (1 - fy) + data[(y0 * w + x0 + 1) * 4 + c] * fx * (1 - fy) + data[((y0 + 1) * w + x0) * 4 + c] * (1 - fx) * fy + data[((y0 + 1) * w + x0 + 1) * 4 + c] * fx * fy;
+    out.data[p + 3] = 255;
+  }
+  return out;
+}
+function buildSvg(res) {
+  const mk = res.mark, { pxmm, margin, pw, ph, Wm, Hm } = res, mmv = v => v / pxmm - margin, P = a => `${f2(mmv(a[0]))},${f2(mmv(a[1]))}`;
+  const c = document.createElement('canvas'); c.width = pw; c.height = ph; const g = c.getContext('2d'), im = g.createImageData(pw, ph);
+  for (let i = 0; i < pw * ph; i++) if (res.planeMask[i]) { im.data[i * 4] = 40; im.data[i * 4 + 1] = 90; im.data[i * 4 + 2] = 150; im.data[i * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) if (res.planeMask[y * pw + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const pad = 8, X0 = Math.min(0, mmv(x0)) - pad, X1 = Math.max(Wm, mmv(x1)) + pad, Y0 = Math.min(0, mmv(y0)) - pad, Y1 = Math.max(Hm, mmv(y1)) + pad;
+  const k = 15, pth = mk.path, sm = pth.length > k ? pth.map((_, i) => { let sx = 0, sy = 0; for (let j = -7; j <= 7; j++) { const q = pth[Math.min(pth.length - 1, Math.max(0, i + j))]; sx += q[0]; sy += q[1]; } return [sx / k, sy / k]; }) : pth.slice();
+  sm[0] = pth[0]; sm[sm.length - 1] = pth[pth.length - 1];
+  const grid = []; for (let g1 = Math.floor(X0 / 10) * 10; g1 <= X1; g1 += 10) grid.push(`<line x1="${g1}" y1="${f1(Y0)}" x2="${g1}" y2="${f1(Y1)}"/>`);
+  for (let g1 = Math.floor(Y0 / 10) * 10; g1 <= Y1; g1 += 10) grid.push(`<line x1="${f1(X0)}" y1="${g1}" x2="${f1(X1)}" y2="${g1}"/>`);
+  const mc = pth[mk.kmax], sx = X0 + 4, sy = Y1 - 4, u = res.unitLabel;
+  return `<svg id="drawing" viewBox="${f1(X0)} ${f1(Y0)} ${f1(X1 - X0)} ${f1(Y1 - Y0)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แบบวาดรอยพร้อมขนาด"><rect x="${f1(X0)}" y="${f1(Y0)}" width="${f1(X1 - X0)}" height="${f1(Y1 - Y0)}" fill="#fff"/>
+<g class="grid" stroke="#ececec" stroke-width=".15">${grid.join('')}</g><rect x="0" y="0" width="${f2(Wm)}" height="${f2(Hm)}" class="sq" fill="none" stroke="#666" stroke-width=".4" stroke-dasharray="2 1.2"/>
+<image href="${c.toDataURL('image/png')}" x="${f2(-margin)}" y="${f2(-margin)}" width="${f2(pw / pxmm)}" height="${f2(ph / pxmm)}"/>
+<polygon points="${mk.box.map(P).join(' ')}" fill="none" stroke="#777" stroke-width=".35" stroke-dasharray="2.4 1.4"/>
+<polyline points="${sm.map(P).join(' ')}" fill="none" stroke="#ff8c00" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="${f2(mmv(mc[0]))}" cy="${f2(mmv(mc[1]))}" r="${f2(mk.w_max_mm / 2)}" fill="none" stroke="#f2c200" stroke-width=".5"/>
+${[[0, 0], [Wm, 0], [Wm, Hm], [0, Hm]].map(([a, b]) => `<circle cx="${f2(a)}" cy="${f2(b)}" r="1.3" fill="#e53c3c" stroke="#962020" stroke-width=".2"/>`).join('')}
+<text x="${f1(Wm / 2)}" y="-2.5" text-anchor="middle" font-size="2.6" fill="#333" font-family="Leelawadee UI,Sarabun,Tahoma,sans-serif">${u}</text>
+<line x1="${f1(sx)}" y1="${f1(sy)}" x2="${f1(sx + 10)}" y2="${f1(sy)}" stroke="#000" stroke-width=".6"/><text x="${f1(sx + 12)}" y="${f1(sy + 1.1)}" font-size="2.6" fill="#333" font-family="Leelawadee UI,Sarabun,Tahoma,sans-serif">10 มม.</text></svg>`;
+}
+function resultsHtml(res) {
+  const mk = res.mark, inch = v => f2(v / INCH);
+  const card = (k, v, cls, unit = 'มม.', conv = inch(v) + ' นิ้ว') => `<div class="card ${cls}"><div class="k">${k}</div><div class="v">${unit === 'มม.²' ? v.toFixed(0) : f1(v)} <small>${unit}</small></div><div class="i">${unit === 'มม.²' ? f2(v / INCH ** 2) + ' นิ้ว²' : conv}</div></div>`;
+  const sides = ['บน', 'ขวา', 'ล่าง', 'ซ้าย'].map((n, i) => `<tr><td>${n}</td><td>${f1(res.quad.sides[i])}</td><td>${f4(res.sides_scale[i])}</td></tr>`).join('');
+  const dots = ['บนซ้าย', 'บนขวา', 'ล่างขวา', 'ล่างซ้าย'].map((n, i) => `<tr><td>${n}</td><td>${f1(res.dots[i][0])}</td><td>${f1(res.dots[i][1])}</td></tr>`).join('');
+  const flags = res.flags.length ? res.flags.map(x => `<li>${x}</li>`).join('') : '<li class="good">ไม่มีธง</li>';
+  const scale = `<section style="margin-top:14px"><h2>สเกล</h2><p><b>สเกลที่กึ่งกลางสี่เหลี่ยม (หลังโฮโมกราฟี) = ${f4(res.scale.center)} มม./พิกเซล</b> · ที่มุม ${res.scale.corners.map(f4).join(' / ')} · ค่าเฉลี่ย 4 ด้านแบบง่าย ${f4(res.scale.mean_sides)} · สเกลต่อด้านต่างกัน ${f1(100 * res.spread)}% ของค่าเฉลี่ย</p>
+<table><tr><th>ด้าน</th><th>ยาวในภาพ (px)</th><th>สเกล มม./px = ขนาดจริง ÷ ด้าน</th></tr>${sides}</table></section>`;
+  const dotsec = `<section style="margin-top:14px"><h2>ตำแหน่งจุดเลเซอร์ในภาพ</h2><table><tr><th>จุด</th><th>x (px)</th><th>y (px)</th></tr>${dots}</table></section>`;
+  const fl = `<section style="margin-top:14px"><h2>ธง/คำเตือน</h2><ul class="f">${flags}</ul></section>`;
+  if (!mk) return fl + scale + dotsec;
+  res.unitLabel = `${f2(res.Wm / INCH)} × ${f2(res.Hm / INCH)} นิ้ว = ${f1(res.Wm)} × ${f1(res.Hm)} มม.`;
+  return `<div class="cards">${card('ยาวตามแนวโค้ง', mk.length_mm, 'c1')}${card('กว้าง P95 (ค่าหลัก)', mk.w_p95_mm, 'c2')}${card('กว้างสูงสุด', mk.w_max_mm, 'c3')}${card('กว้างเฉลี่ย (พื้นที่ ÷ ยาว)', mk.w_mean_mm, 'c4')}${card('พื้นที่', mk.area_mm2, 'c5', 'มม.²')}</div>
+<section style="margin-top:14px"><h2>แบบวาด (หน่วยมม. ระนาบที่แก้มุมมองแล้ว)</h2><div class="fig">${buildSvg(res)}
+<div class="legend"><i style="background:#ff8c00"></i>เส้นกลางตามแนวโค้ง ${f1(mk.length_skel_mm)} มม. + ปลายสองข้าง ${f1(mk.ext_mm)} = <b>${f1(mk.length_mm)} มม.</b> (ปลายถึงปลาย)<br><i style="background:#777"></i>กรอบครอบ ${f1(mk.box_long_mm)} × ${f1(mk.box_short_mm)} มม.<br><i style="background:#f2c200"></i>วงกลม = จุดที่กว้างสุด ${f1(mk.w_max_mm)} มม.<br>
+<i style="background:#285a96"></i>รอย (พื้นที่ ${mk.area_mm2.toFixed(0)} มม.²)<br><i style="background:#e53c3c"></i>จุดเลเซอร์ 4 จุด<br><br>ศูนย์กลางรอยห่างกึ่งกลางสี่เหลี่ยม: ขวา ${mk.offset_x_mm >= 0 ? '+' : ''}${f1(mk.offset_x_mm)} ลง ${mk.offset_y_mm >= 0 ? '+' : ''}${f1(mk.offset_y_mm)} มม.<br>ความกว้าง P95 ในภาพเดิม ≈ ${f1(mk.w_p95_px_orig)} พิกเซล (วัดได้เมื่อ ≥ ${MIN_WIDTH_PX})</div></div></section>
+${fl}${scale}${dotsec}<section style="margin-top:14px"><h2>ความกว้างตามเส้นกลาง</h2><p>P95 <b>${f1(mk.w_p95_mm)} มม.</b> (สถิติที่เล่มโครงงานใช้) · สูงสุด ${f1(mk.w_max_mm)} · เฉลี่ยทั้งรอย ${f1(mk.w_mean_mm)} · มัธยฐาน ${f1(mk.w_median_mm)} มม. — มัธยฐานไม่เสถียรเมื่อรอยเรียวที่ปลาย จึงไม่ใช้เป็นค่าหลัก</p>
+<details><summary>ภาพที่แก้มุมมองแล้ว (ถ่ายตรง)</summary><canvas class="rect" id="rectcv"></canvas></details></section>`;
+}
+function jsonOf(res) {
+  const mk = res.mark;
+  return { mode: res.mode, color: res.color, width_mm: res.Wm, height_mm: res.Hm, swapped: res.swapped, dots_px: res.dots, side_px: res.quad.sides, side_scale_mm_per_px: res.sides_scale,
+    scale_center_mm_per_px: res.scale.center, scale_corners_mm_per_px: res.scale.corners, scale_mean_sides_mm_per_px: res.scale.mean_sides, flags: res.flags,
+    mark: mk && { length_mm: mk.length_mm, length_centerline_mm: mk.length_skel_mm, length_end_extension_mm: mk.ext_mm, w_p95_mm: mk.w_p95_mm, w_max_mm: mk.w_max_mm, w_mean_mm: mk.w_mean_mm, w_median_mm: mk.w_median_mm, area_mm2: mk.area_mm2,
+      box_long_mm: mk.box_long_mm, box_short_mm: mk.box_short_mm, offset_x_mm: mk.offset_x_mm, offset_y_mm: mk.offset_y_mm, w_p95_px_original: mk.w_p95_px_orig } };
+}
+
+/* ============ ส่วนติดต่อผู้ใช้ ============ */
+const S = { bitmaps: [], names: [], imgs: null, imgKey: '', procScale: 1, det: null, detKey: '', manual: null, pickPt: null, res: null, baseCanvas: null, drag: -1, moved: false };
+function params() {
+  const u = $('unit').value, k = u === 'in' ? INCH : u === 'cm' ? 10 : 1;
+  return { Wmm: +$('w').value * k, Hmm: +$('h').value * k, color: $('color').value, darkFrac: +$('dark').value / 100, bright: $('markmode').value === 'light',
+    top: +$('top').value || 0, bottom: +$('bottom').value || 0, procScale: S.procScale, pickPt: S.pickPt };
+}
+function setStatus(t, cls = '') { const s = $('status'); s.className = 'hint ' + cls; s.textContent = t; }
+function prepare(p) {
+  const key = S.names.join('|') + '|' + p.top + '|' + p.bottom;
+  if (S.imgs && S.imgKey === key) return;
+  S.imgs = S.bitmaps.map(b => {
+    const top = Math.round(b.height * p.top / 100), bot = Math.round(b.height * p.bottom / 100), sh = Math.max(8, b.height - top - bot), sc = Math.min(1, MAXPROC / Math.max(b.width, sh));
+    const c = document.createElement('canvas'); c.width = Math.round(b.width * sc); c.height = Math.round(sh * sc);
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, top, b.width, sh, 0, 0, c.width, c.height);
+    S.procScale = sc; return g.getImageData(0, 0, c.width, c.height);
+  });
+  S.imgKey = key; S.det = null; S.manual = null; S.pickPt = null;
+}
+let timer = null;
+function schedule() { clearTimeout(timer); timer = setTimeout(run, 120); }
+function run() {
+  const p = params();
+  if (!S.bitmaps.length) { setStatus('ยังไม่ได้เลือกภาพ'); $('viewsec').hidden = true; $('results').hidden = true; return; }
+  if (!(p.Wmm > 0 && p.Hmm > 0)) { setStatus('ใส่ความกว้าง/ความสูงเป็นตัวเลขมากกว่า 0', 'err'); return; }
+  setStatus('กำลังคำนวณ…');
+  setTimeout(() => {
+    try {
+      prepare(p); p.procScale = S.procScale; p.pickPt = S.pickPt;
+      const dk = [S.imgKey, p.color, Math.round(Math.log(p.Wmm / p.Hmm) * 20)].join('|');
+      if (!S.det || S.detKey !== dk) { S.det = detect(S.imgs, p); S.detKey = dk; S.manual = null; }
+      if (S.det.error) { setStatus(S.det.error, 'err'); $('viewsec').hidden = true; $('results').hidden = true; return; }
+      const pts = S.manual || S.det.pts, res = measure(S.det, pts, p);
+      if (res.error) { setStatus(res.error, 'err'); S.res = null; drawView(null, pts); $('viewsec').hidden = false; $('results').hidden = true; return; }
+      S.res = res; $('viewsec').hidden = false; drawView(res, res.dots); showResults(res, p);
+      setStatus(`${S.det.mode === 'frames' ? 'โหมด 4 ภาพ' : 'โหมดภาพเดียว' + (S.det.color ? ' (สี' + (S.det.color === 'red' ? 'แดง' : 'เขียว') + ')' : '')} · ${S.manual ? 'ใช้จุดที่ลากเอง' : 'หาจุดอัตโนมัติ'} · สเกลกึ่งกลาง ${f4(res.scale.center)} มม./พิกเซล` + (res.flags.length ? ` · มีธง ${res.flags.length} ข้อ` : ''), res.flags.length ? 'warn' : 'ok');
+    } catch (e) { console.error(e); setStatus('เกิดข้อผิดพลาด: ' + e.message, 'err'); }
+  }, 20);
+}
+function showResults(res, p) {
+  $('results').hidden = false; $('resbody').innerHTML = resultsHtml(res);
+  $('resacts').style.display = res.mark ? '' : 'none';
+  if (res.mark) {
+    const rc = $('rectcv'); if (rc) { const img = warpRGB(S.det.base, res.Hinv, res.pw, res.ph); rc.width = res.pw; rc.height = res.ph; rc.getContext('2d').putImageData(img, 0, 0); }
+  }
+  $('resultJson').textContent = JSON.stringify(jsonOf(res));
+  document.body.dataset.done = '1';
+}
+function drawView(res, pts) {
+  const base = S.det.base, v = $('view'), g = v.getContext('2d');
+  if (!S.baseCanvas || S.baseCanvas._src !== base) { const c = document.createElement('canvas'); c.width = base.width; c.height = base.height; c.getContext('2d').putImageData(base, 0, 0); c._src = base; S.baseCanvas = c; }
+  v.width = base.width; v.height = base.height; g.drawImage(S.baseCanvas, 0, 0);
+  const k = base.width / v.getBoundingClientRect().width || 1;
+  if (res && res.seg && !res.seg.none) {
+    const { bx0, by0, cw, ch, lab, cands, chosen } = res.seg, im = new ImageData(cw, ch), ids = new Set(cands.map(c => c.id));
+    for (let i = 0; i < cw * ch; i++) { const l = lab[i]; if (!l || !ids.has(l)) continue; const q = i * 4; if (l === chosen.id) { im.data[q] = 40; im.data[q + 1] = 110; im.data[q + 2] = 255; im.data[q + 3] = 150; } else { im.data[q] = 255; im.data[q + 1] = 210; im.data[q + 2] = 0; im.data[q + 3] = 110; } }
+    const t = document.createElement('canvas'); t.width = cw; t.height = ch; t.getContext('2d').putImageData(im, 0, 0); g.drawImage(t, bx0, by0);
+  }
+  const P = res ? res.dots : pts;
+  g.lineWidth = 2 * k; g.strokeStyle = '#2fd05b'; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke();
+  P.forEach((q, i) => { g.beginPath(); g.arc(q[0], q[1], 9 * k, 0, 7); g.fillStyle = 'rgba(229,60,60,.85)'; g.fill(); g.lineWidth = 2 * k; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = `${13 * k}px sans-serif`; g.fillText(String(i + 1), q[0] + 12 * k, q[1] - 10 * k); });
+}
+function toImg(ev) { const r = $('view').getBoundingClientRect(), k = $('view').width / r.width; return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k, k]; }
+$('view').addEventListener('pointerdown', ev => {
+  if (!S.det) return; const [x, y, k] = toImg(ev), P = (S.res ? S.res.dots : (S.manual || S.det.pts)); let best = -1, bd = 18 * k;
+  P.forEach((q, i) => { const d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = i; } });
+  S.drag = best; S.moved = false; S.downAt = [x, y]; if (best >= 0) { $('view').setPointerCapture(ev.pointerId); S.manual = P.map(q => [q[0], q[1]]); }
+});
+$('view').addEventListener('pointermove', ev => {
+  if (S.drag < 0) return; const [x, y] = toImg(ev); S.manual[S.drag] = [x, y]; S.moved = true; drawView(null, S.manual);
+});
+$('view').addEventListener('pointerup', ev => {
+  const [x, y, k] = toImg(ev);
+  if (S.drag >= 0) { S.drag = -1; if (S.moved) { run(); return; } S.manual = null; }
+  if (Math.hypot(x - S.downAt[0], y - S.downAt[1]) < 4 * k) { S.pickPt = [x, y]; run(); }
+});
+function loadBitmaps(blobs, names) {
+  return Promise.all(blobs.map(b => createImageBitmap(b))).then(bm => { S.bitmaps = bm; S.names = names; S.imgKey = ''; S.det = null; S.manual = null; S.pickPt = null;
+    $('thumbs').innerHTML = ''; blobs.forEach(b => { const im = new Image(); im.src = URL.createObjectURL(b); $('thumbs').appendChild(im); }); run(); });
+}
+function onFiles(files) { const fl = [...files].filter(f => f.type.startsWith('image/')); if (fl.length) loadBitmaps(fl, fl.map(f => f.name + f.size)).catch(e => setStatus('เปิดรูปไม่ได้: ' + e.message, 'err')); }
+const drop = $('drop'); drop.onclick = () => $('file').click(); $('file').onchange = e => onFiles(e.target.files);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); }; drop.ondragleave = () => drop.classList.remove('on');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); onFiles(e.dataTransfer.files); };
+['w', 'h', 'unit', 'color', 'markmode', 'top', 'bottom'].forEach(id => $(id).addEventListener('input', schedule));
+$('dark').addEventListener('input', () => { $('darkv').textContent = $('dark').value; schedule(); });
+$('resetpts').onclick = () => { S.manual = null; S.pickPt = null; run(); };
+function download(name, mime, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = name; a.click(); }
+$('dlsvg').onclick = () => download('รอยพร้อมขนาด.svg', 'image/svg+xml', $('drawing').outerHTML);
+$('dljson').onclick = () => download('ผลวัดรอย.json', 'application/json', JSON.stringify(jsonOf(S.res), null, 1));
+$('dlpng').onclick = () => {
+  const svg = $('drawing'), vb = svg.viewBox.baseVal, sc = 1000 / vb.width, im = new Image();
+  im.onload = () => { const c = document.createElement('canvas'); c.width = 1000; c.height = Math.round(vb.height * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'รอยพร้อมขนาด.png'; a.click(); }); };
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML.replace('<svg ', `<svg width="1000" height="${Math.round(vb.height * sc)}" `));
+};
+$('prt').onclick = () => window.print();
+
+/* ============ ทดสอบตัวโปรแกรม (ภาพสังเคราะห์ที่รู้คำตอบ) ============ */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeSynth(frames, Wmm, Hmm) {
+  const PM = 4, PW = 140 * PM, rnd = mulberry(7), gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const bez = [[46, 55], [62, 46], [78, 74], [94, 90]], pts = [];
+  let len = 0; for (let i = 0; i <= 600; i++) { const t = i / 600, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; const q = [0, 1].map(j => a * bez[0][j] + b * bez[1][j] + c * bez[2][j] + d * bez[3][j]); if (pts.length) len += Math.hypot(q[0] - pts[pts.length - 1][0], q[1] - pts[pts.length - 1][1]); pts.push(q); }
+  const draw = (fill, bgc) => { const c = document.createElement('canvas'); c.width = c.height = PW; const g = c.getContext('2d'); g.fillStyle = bgc; g.fillRect(0, 0, PW, PW); g.strokeStyle = fill; g.lineWidth = 7 * PM; g.lineCap = g.lineJoin = 'round'; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0] * PM, q[1] * PM) : g.moveTo(q[0] * PM, q[1] * PM)); g.stroke(); return g.getImageData(0, 0, PW, PW); };
+  const plane = draw('rgb(70,55,50)', 'rgb(128,131,130)'), mk = draw('#fff', '#000');
+  let area = 0; for (let i = 0; i < PW * PW; i++) if (mk.data[i * 4] > 127) area++; area /= PM * PM;
+  const IW = 1000, Hf = homography([[0, 0], [PW, 0], [PW, PW], [0, PW]], [[130, 110], [900, 70], [870, 930], [90, 890]]), Hi = homography([[130, 110], [900, 70], [870, 930], [90, 890]], [[0, 0], [PW, 0], [PW, PW], [0, PW]]);
+  const c0x = (140 - Wmm) / 2, c0y = (140 - Hmm) / 2, corners = [[c0x, c0y], [c0x + Wmm, c0y], [c0x + Wmm, c0y + Hmm], [c0x, c0y + Hmm]].map(q => applyH(Hf, q[0] * PM, q[1] * PM));
+  const base = new ImageData(IW, IW);
+  for (let y = 0; y < IW; y++) for (let x = 0; x < IW; x++) {
+    const [u, v] = applyH(Hi, x, y), p = (y * IW + x) * 4;
+    if (u < 0 || v < 0 || u >= PW - 1 || v >= PW - 1) { base.data[p] = 128; base.data[p + 1] = 131; base.data[p + 2] = 130; base.data[p + 3] = 255; continue; }
+    const x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0;
+    for (let c = 0; c < 3; c++) base.data[p + c] = plane.data[(y0 * PW + x0) * 4 + c] * (1 - fx) * (1 - fy) + plane.data[(y0 * PW + x0 + 1) * 4 + c] * fx * (1 - fy) + plane.data[((y0 + 1) * PW + x0) * 4 + c] * (1 - fx) * fy + plane.data[((y0 + 1) * PW + x0 + 1) * 4 + c] * fx * fy;
+    base.data[p + 3] = 255;
+  }
+  const withDots = (idx) => { const im = new ImageData(new Uint8ClampedArray(base.data), IW, IW), F = new Float32Array(IW * IW * 3); for (let i = 0; i < IW * IW; i++) for (let c = 0; c < 3; c++) F[i * 3 + c] = im.data[i * 4 + c];
+    for (const i of idx) { const [dx, dy] = corners[i]; for (let y = Math.max(0, Math.floor(dy - 70)); y < Math.min(IW, dy + 70); y++) for (let x = Math.max(0, Math.floor(dx - 70)); x < Math.min(IW, dx + 70); x++) { const r2 = (x - dx) ** 2 + (y - dy) ** 2, gg = Math.exp(-r2 / (2 * 18 * 18)), co = Math.exp(-r2 / (2 * 9)), o = (y * IW + x) * 3; F[o] += 120 * gg + 100 * co; F[o + 1] += -60 * gg + 100 * co; F[o + 2] += -60 * gg + 100 * co; } }
+    for (let i = 0; i < IW * IW; i++) for (let c = 0; c < 3; c++) im.data[i * 4 + c] = Math.max(0, Math.min(255, F[i * 3 + c] + 1.5 * gauss()));
+    return im; };
+  const imgs = frames ? [0, 1, 2, 3].map(i => withDots([i])) : [withDots([0, 1, 2, 3])];
+  const J = (x, y) => { const e = 1, a = applyH(Hf, x + e, y), b = applyH(Hf, x - e, y), c = applyH(Hf, x, y + e), d = applyH(Hf, x, y - e); return Math.abs((a[0] - b[0]) / 2 * (c[1] - d[1]) / 2 - (a[1] - b[1]) / 2 * (c[0] - d[0]) / 2); };
+  const cen = diagCenter(orderPts(corners)), pc = applyH(Hi, cen[0], cen[1]);
+  return { imgs, truth: { dots: orderPts(corners), s_center: 1 / (PM * Math.sqrt(J(pc[0], pc[1]))), length: len + 7, area, width: 7 } }; /* ปลายมน: ปลายถึงปลาย = เส้นกลาง + ความกว้าง */
+}
+function selftest() {
+  const out = []; let ok = true;
+  for (const [frames, W, H] of [[false, 63.5, 63.5], [true, 63.5, 63.5], [false, 80, 50]]) {
+    const { imgs, truth } = makeSynth(frames, W, H), P0 = { Wmm: W, Hmm: H, color: 'red', darkFrac: .85, bright: false, procScale: 1 };
+    const det = detect(imgs, P0), r = measure(det, det.pts, P0), mk = r.mark;
+    const dd = Math.max(...r.dots.map((p, i) => Math.hypot(p[0] - truth.dots[i][0], p[1] - truth.dots[i][1])));
+    const ch = [['จุดคลาด (px)', dd, 1.5], ['สเกลกึ่งกลางคลาด (%)', 100 * Math.abs(r.scale.center / truth.s_center - 1), 1],
+      ['ความยาวคลาด (%)', 100 * Math.abs(mk.length_mm / truth.length - 1), 6], ['พื้นที่คลาด (%)', 100 * Math.abs(mk.area_mm2 / truth.area - 1), 4],
+      ['กว้างสูงสุดคลาด (%)', 100 * Math.abs(mk.w_max_mm / truth.width - 1), 8], ['กว้าง P95 คลาด (%)', 100 * Math.abs(mk.w_p95_mm / truth.width - 1), 8]];
+    out.push(`[${frames ? '4 ภาพ' : 'ภาพเดียว'} ${W}×${H} มม.] จริง: สเกลกึ่งกลาง ${f4(truth.s_center)} ยาว ${f1(truth.length)} กว้าง 7.0 พื้นที่ ${truth.area.toFixed(0)} | ธง: ${r.flags.join('; ') || '-'}`);
+    out.push(`   วัดได้: สเกล ${f4(r.scale.center)} ยาว ${f1(mk.length_mm)} P95 ${f1(mk.w_p95_mm)} สูงสุด ${f1(mk.w_max_mm)} พื้นที่ ${mk.area_mm2.toFixed(0)}`);
+    for (const [n, v, lim] of ch) { const g = v <= lim; ok = ok && g; out.push(`   ${g ? 'ผ่าน' : 'ตก '} ${n}: ${f2(v)} (เกณฑ์ ≤ ${lim})`); }
+  }
+  const blank = new ImageData(500, 500); for (let i = 0; i < blank.data.length; i += 4) { blank.data[i] = blank.data[i + 1] = blank.data[i + 2] = 130; blank.data[i + 3] = 255; }
+  const bd = detect([blank], { Wmm: 63.5, Hmm: 63.5, color: 'auto' }); const rej = !!bd.error; ok = ok && rej; out.push(`   ${rej ? 'ผ่าน' : 'ตก '} ภาพไม่มีเลเซอร์ถูกปฏิเสธ (ไม่เดา)`);
+  out.push('ผลรวม: ' + (ok ? 'ผ่านทุกข้อ' : 'มีข้อตก')); return out.join('\n');
+}
+$('selftestlink').onclick = e => { e.preventDefault(); $('selftestOut').textContent = 'กำลังทดสอบ…'; setTimeout(() => { $('selftestOut').textContent = selftest(); document.body.dataset.selftest = '1'; }, 30); };
+
+/* เปิดด้วยลิงก์: ?files=url1|url2&w=2.5&h=2.5&unit=in&top=10.8&bottom=23.5&color=auto  (ใช้ตอนฝังหรือทดสอบ) · ?selftest=1 */
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('selftest')) { setTimeout(() => { $('selftestOut').textContent = selftest(); document.body.dataset.selftest = '1'; }, 50); }
+  if (q.get('files')) {
+    ['w', 'h', 'unit', 'color', 'top', 'bottom', 'dark'].forEach(k => { if (q.get(k)) $(k).value = q.get(k); });
+    $('darkv').textContent = $('dark').value;
+    const urls = q.get('files').split('|');
+    Promise.all(urls.map(u => fetch(u).then(r => r.blob()))).then(bl => loadBitmaps(bl, urls)).catch(e => setStatus('โหลดรูปไม่ได้: ' + e.message, 'err'));
+  }
+})();
+</script>
+</body>
+</html>
