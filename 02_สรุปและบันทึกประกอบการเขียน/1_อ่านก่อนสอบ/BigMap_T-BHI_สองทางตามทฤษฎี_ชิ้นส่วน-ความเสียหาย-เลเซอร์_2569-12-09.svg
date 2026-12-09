@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 2215" width="1430" height="2215" font-family="Leelawadee UI, Sarabun, Tahoma, sans-serif">
+<defs><marker id="ar" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#3d4560"/></marker></defs>
+<rect width="1430" height="2215" fill="#f7f8fb"/>
+<text x="24" y="38" font-size="27" font-weight="700" fill="#1f2937">Big map T-BHI แยก 2 ทางตามทฤษฎี</text>
+<text x="24" y="58" font-size="14" fill="#5b6475">แต่ละทางแยกอีก 2: ① ประเภทชิ้นส่วน (5) · ② ประเภทความเสียหาย (6) · Crack ต่อเลเซอร์ — อ้างอิงเล่ม Preproject v5 (24 ต.ค. 2569)</text>
+<rect x="600" y="515" width="230" height="365" rx="14" fill="none" stroke="#3b6fd4" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="612" y="844" font-size="13" fill="#5b6475">ขั้น 3.6 วัดขนาดจริงด้วยเลเซอร์</text>
+<text x="612" y="860" font-size="13" fill="#5b6475">ใช้ร่วมกันทั้ง 2 ทาง</text>
+<rect x="780" y="505" width="40" height="20" rx="10" fill="#e5e7eb" stroke="#9aa3b5"/>
+<text x="800" y="519.5" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6475" font-family="Consolas, monospace">g01</text>
+<rect x="30" y="800" width="260" height="425" rx="14" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="240" y="790" width="40" height="20" rx="10" fill="#e5e7eb" stroke="#9aa3b5"/>
+<text x="260" y="804.5" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6475" font-family="Consolas, monospace">g02</text>
+<rect x="300" y="800" width="260" height="537" rx="14" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="510" y="790" width="40" height="20" rx="10" fill="#e5e7eb" stroke="#9aa3b5"/>
+<text x="530" y="804.5" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6475" font-family="Consolas, monospace">g03</text>
+<rect x="870" y="800" width="260" height="613" rx="14" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1080" y="790" width="40" height="20" rx="10" fill="#e5e7eb" stroke="#9aa3b5"/>
+<text x="1100" y="804.5" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6475" font-family="Consolas, monospace">g04</text>
+<rect x="1140" y="800" width="260" height="425" rx="14" fill="none" stroke="#9aa3b5" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="1350" y="790" width="40" height="20" rx="10" fill="#e5e7eb" stroke="#9aa3b5"/>
+<text x="1370" y="804.5" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6475" font-family="Consolas, monospace">g05</text>
+<polyline points="715.0,140.0 715.0,180.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,250.0 715.0,290.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,382.0 715.0,420.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="500.0,456.0 295.0,456.0 295.0,540.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="930.0,456.0 1135.0,456.0 1135.0,540.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,492.0 715.0,572.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,634.0 715.0,668.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,730.0 715.0,764.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="610.0,795.0 580.0,795.0 580.0,875.0 550.0,875.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="820.0,795.0 850.0,795.0 850.0,875.0 880.0,875.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="295.0,630.0 295.0,660.0 160.0,660.0 160.0,690.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="295.0,660.0 430.0,660.0 430.0,690.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1135.0,630.0 1135.0,660.0 1000.0,660.0 1000.0,690.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1135.0,660.0 1270.0,660.0 1270.0,690.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="160.0,746.0 160.0,800.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="430.0,746.0 430.0,800.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1000.0,746.0 1000.0,800.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1270.0,746.0 1270.0,800.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="160.0,1225.0 160.0,1440.0 240.0,1440.0 240.0,1480.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="430.0,1337.0 430.0,1440.0 350.0,1440.0 350.0,1480.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1000.0,1413.0 1000.0,1440.0 1010.0,1440.0 1010.0,1480.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1270.0,1225.0 1270.0,1440.0 1190.0,1440.0 1190.0,1480.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="295.0,1576.0 295.0,1610.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="295.0,1694.0 295.0,1728.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1135.0,1576.0 1135.0,1610.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1135.0,1694.0 1135.0,1728.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="295.0,1840.0 295.0,1900.0 565.0,1900.0 565.0,1940.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1135.0,1840.0 1135.0,1900.0 865.0,1900.0 865.0,1940.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715.0,2030.0 715.0,2075.0" fill="none" stroke="#3d4560" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="535" y="70" width="360" height="70" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="102.0" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">ภาพต้นฉบับจากโดรน</text>
+<text x="715.0" y="122.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ชุดเดิม (วช.) + ชุดใหม่ Matrice 4E</text>
+<rect x="541" y="60" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="561" y="74.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b01</text>
+<rect x="535" y="180" width="360" height="70" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="212.0" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">คัดภาพ</text>
+<text x="715.0" y="232.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ความคมชัด · แสง · จุดเลเซอร์ครบ 4 จุด</text>
+<rect x="541" y="170" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="561" y="184.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b02</text>
+<rect x="515" y="290" width="400" height="92" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="324.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">แบบจำลอง AI (ภาพเดียวกัน)</text>
+<text x="715.0" y="344.5" font-size="12.5" text-anchor="middle" fill="#5b6475">YOLO26-seg แบ่งชิ้นส่วน 5 ประเภท</text>
+<text x="715.0" y="361.5" font-size="12.5" text-anchor="middle" fill="#5b6475">Qwen ชี้ความเสียหาย 6 ประเภท → SAM 3 วาด mask</text>
+<rect x="521" y="280" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="541" y="294.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b03</text>
+<rect x="500" y="420" width="430" height="72" rx="12" fill="#efe8fb" stroke="#7c4dca" stroke-width="2.4"/>
+<text x="715.0" y="444.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">แยก 2 ทางตามทฤษฎี — ทำทั้งคู่</text>
+<text x="715.0" y="464.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ภาพและระดับต่อรายการชุดเดียวกัน</text>
+<text x="715.0" y="481.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ต่างกันที่วิธีรวมเป็นดัชนี</text>
+<rect x="506" y="410" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="526" y="424.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b04</text>
+<rect x="30" y="540" width="530" height="90" rx="12" fill="#dff3f3" stroke="#0f8b8d" stroke-width="2.4"/>
+<text x="295.0" y="573.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">ทาง ก · หลักค่าต่ำสุด (BMMS)</text>
+<text x="295.0" y="593.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ระดับแย่สุดของชนิดชิ้นส่วน = ระดับของชนิดนั้น</text>
+<text x="295.0" y="610.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ไม่คิดสัดส่วนพื้นที่ · ไม่ต้องจับคู่ชิ้นส่วนข้ามภาพ</text>
+<rect x="36" y="530" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="56" y="544.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b05</text>
+<rect x="480" y="530" width="70" height="20" rx="10" fill="#fff" stroke="#0f8b8d" stroke-width="1.6"/>
+<text x="515.0" y="544.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f8b8d">ทำก่อน</text>
+<rect x="870" y="540" width="530" height="90" rx="12" fill="#ece6fb" stroke="#6b4fd4" stroke-width="2.4"/>
+<text x="1135.0" y="573.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">ทาง ข · ถ่วงสัดส่วนพื้นที่ (AASHTO + Pellegrino)</text>
+<text x="1135.0" y="593.5" font-size="12.5" text-anchor="middle" fill="#5b6475">สัดส่วนพื้นที่ต่อระดับ ต่อภาพ → เฉลี่ยข้ามภาพ</text>
+<text x="1135.0" y="610.5" font-size="12.5" text-anchor="middle" fill="#5b6475">EHI ตามสมการ 2.1 (แบบเดิมของเล่ม)</text>
+<rect x="876" y="530" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="896" y="544.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b06</text>
+<rect x="1304" y="530" width="86" height="20" rx="10" fill="#fff" stroke="#6b4fd4" stroke-width="1.6"/>
+<text x="1347.0" y="544.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#6b4fd4">ทำทีหลัง</text>
+<rect x="610" y="572" width="210" height="62" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="604.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">เลเซอร์ 4 จุดบนผิว</text>
+<text x="715.0" y="624.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ระยะ d รู้ค่า · ลำแสงขนาน</text>
+<rect x="616" y="562" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="636" y="576.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b07</text>
+<rect x="610" y="668" width="210" height="62" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="700.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">หาจุด HSV → โฮโมกราฟี</text>
+<text x="715.0" y="720.0" font-size="12.5" text-anchor="middle" fill="#5b6475">4 จุดนูน · ศูนย์กลางย่อยพิกเซล</text>
+<rect x="616" y="658" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="636" y="672.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b08</text>
+<rect x="610" y="764" width="210" height="62" rx="12" fill="#e8f0fe" stroke="#3b6fd4" stroke-width="2.4"/>
+<text x="715.0" y="796.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">สเกล s = d ÷ p (มม./px)</text>
+<text x="715.0" y="816.0" font-size="12.5" text-anchor="middle" fill="#5b6475">คิดแยกต่อภาพ</text>
+<rect x="616" y="754" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="636" y="768.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b09</text>
+<rect x="40" y="690" width="240" height="56" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="719.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">① ประเภทชิ้นส่วน</text>
+<text x="160.0" y="739.0" font-size="12.5" text-anchor="middle" fill="#5b6475">5 ประเภท</text>
+<rect x="46" y="680" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="694.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b10</text>
+<rect x="310" y="690" width="240" height="56" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="719.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">② ประเภทความเสียหาย</text>
+<text x="430.0" y="739.0" font-size="12.5" text-anchor="middle" fill="#5b6475">6 ประเภท</text>
+<rect x="316" y="680" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="694.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b11</text>
+<rect x="880" y="690" width="240" height="56" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="719.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">② ประเภทความเสียหาย</text>
+<text x="1000.0" y="739.0" font-size="12.5" text-anchor="middle" fill="#5b6475">6 ประเภท</text>
+<rect x="886" y="680" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="694.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b12</text>
+<rect x="1150" y="690" width="240" height="56" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="719.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">① ประเภทชิ้นส่วน</text>
+<text x="1270.0" y="739.0" font-size="12.5" text-anchor="middle" fill="#5b6475">5 ประเภท</text>
+<rect x="1156" y="680" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="694.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b13</text>
+<rect x="40" y="825" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="860.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">เสา (รวมตอม่อ)</text>
+<text x="160.0" y="880.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 · เกณฑ์ RC</text>
+<rect x="46" y="815" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="829.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b14</text>
+<rect x="40" y="905" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="940.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">คาน (ทุกชนิด)</text>
+<text x="160.0" y="960.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 · คานหลักใช้เกณฑ์ PC</text>
+<rect x="46" y="895" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="909.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b15</text>
+<rect x="40" y="985" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="1020.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">หัวเสา</text>
+<text x="160.0" y="1040.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 9 · เกณฑ์ RC</text>
+<rect x="46" y="975" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="989.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b16</text>
+<rect x="40" y="1065" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="1100.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">พื้น</text>
+<text x="160.0" y="1120.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 9</text>
+<rect x="46" y="1055" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="1069.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b17</text>
+<rect x="40" y="1145" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="160.0" y="1180.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ราว</text>
+<text x="160.0" y="1200.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 5 · BMMS ระดับเชิงคุณภาพ</text>
+<rect x="46" y="1135" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="66" y="1149.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b18</text>
+<rect x="310" y="825" width="240" height="100" rx="12" fill="#fff3d6" stroke="#c0392b" stroke-width="3.2"/>
+<text x="430.0" y="859.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Crack · รอยร้าว</text>
+<text x="430.0" y="879.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ความกว้างจากสเกลเลเซอร์ (P95)</text>
+<text x="430.0" y="896.0" font-size="12.5" text-anchor="middle" fill="#5b6475">≥ 3 px → ระดับ 4–1 (ตาราง 2.4)</text>
+<text x="430.0" y="913.0" font-size="12.5" text-anchor="middle" fill="#5b6475">&lt; 3 px → ระดับ 3 ตั้งต้น · มั่นใจต่ำ</text>
+<rect x="316" y="815" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="829.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b19</text>
+<rect x="310" y="937" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="963.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Spalling · กะเทาะ</text>
+<text x="430.0" y="983.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ไม่เห็นเหล็ก → 4 · หลายจุด → 3</text>
+<text x="430.0" y="1000.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เห็นเหล็ก → 2 · หลายจุด → 1</text>
+<rect x="316" y="927" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="941.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b20</text>
+<rect x="310" y="1017" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="1043.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Exposed_Rebar · เหล็กโผล่</text>
+<text x="430.0" y="1063.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ไม่มีสัญญาณเสียหน้าตัด → 3</text>
+<text x="430.0" y="1080.5" font-size="12.5" text-anchor="middle" fill="#5b6475">สนิมติดเหล็ก → 2 · หลายจุด → 1</text>
+<rect x="316" y="1007" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="1021.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b21</text>
+<rect x="310" y="1097" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="1123.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Rust_Stain · คราบสนิม</text>
+<text x="430.0" y="1143.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เดี่ยวๆ → 3</text>
+<text x="430.0" y="1160.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ทับ Crack/เหล็กโผล่ → ดันเป็น 2</text>
+<rect x="316" y="1087" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="1101.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b22</text>
+<rect x="310" y="1177" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="1203.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Efflorescence · คราบเกลือ</text>
+<text x="430.0" y="1223.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ระดับ 3 เสมอ</text>
+<text x="430.0" y="1240.5" font-size="12.5" text-anchor="middle" fill="#5b6475">(รวมคราบน้ำและคราบเกลือ)</text>
+<rect x="316" y="1167" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="1181.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b23</text>
+<rect x="310" y="1257" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="430.0" y="1283.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Honeycomb · รูพรุนรังผึ้ง</text>
+<text x="430.0" y="1303.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เล็ก/จุดเดียว → 4</text>
+<text x="430.0" y="1320.5" font-size="12.5" text-anchor="middle" fill="#5b6475">หลายจุด/บริเวณกว้าง → 3</text>
+<rect x="316" y="1247" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="336" y="1261.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b24</text>
+<rect x="880" y="825" width="240" height="100" rx="12" fill="#fff3d6" stroke="#c0392b" stroke-width="3.2"/>
+<text x="1000.0" y="859.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Crack · รอยร้าว</text>
+<text x="1000.0" y="879.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ความกว้างจากสเกลเลเซอร์ (P95)</text>
+<text x="1000.0" y="896.0" font-size="12.5" text-anchor="middle" fill="#5b6475">≥ 3 px → ระดับ 4–1 (ตาราง 2.4)</text>
+<text x="1000.0" y="913.0" font-size="12.5" text-anchor="middle" fill="#5b6475">&lt; 3 px → ระดับ 3 ตั้งต้น · มั่นใจต่ำ</text>
+<rect x="886" y="815" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="829.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b25</text>
+<rect x="880" y="937" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="963.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Spalling · กะเทาะ</text>
+<text x="1000.0" y="983.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ไม่เห็นเหล็ก → 4 · หลายจุด → 3</text>
+<text x="1000.0" y="1000.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เห็นเหล็ก → 2 · หลายจุด → 1</text>
+<rect x="886" y="927" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="941.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b26</text>
+<rect x="880" y="1017" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="1043.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Exposed_Rebar · เหล็กโผล่</text>
+<text x="1000.0" y="1063.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ไม่มีสัญญาณเสียหน้าตัด → 3</text>
+<text x="1000.0" y="1080.5" font-size="12.5" text-anchor="middle" fill="#5b6475">สนิมติดเหล็ก → 2 · หลายจุด → 1</text>
+<rect x="886" y="1007" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="1021.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b27</text>
+<rect x="880" y="1097" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="1123.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Rust_Stain · คราบสนิม</text>
+<text x="1000.0" y="1143.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เดี่ยวๆ → 3</text>
+<text x="1000.0" y="1160.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ทับ Crack/เหล็กโผล่ → ดันเป็น 2</text>
+<rect x="886" y="1087" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="1101.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b28</text>
+<rect x="880" y="1177" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="1203.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Efflorescence · คราบเกลือ</text>
+<text x="1000.0" y="1223.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ระดับ 3 เสมอ</text>
+<text x="1000.0" y="1240.5" font-size="12.5" text-anchor="middle" fill="#5b6475">(รวมคราบน้ำและคราบเกลือ)</text>
+<rect x="886" y="1167" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="1181.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b29</text>
+<rect x="880" y="1257" width="240" height="68" rx="12" fill="#fff3d6" stroke="#d9962b" stroke-width="2.4"/>
+<text x="1000.0" y="1283.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">Honeycomb · รูพรุนรังผึ้ง</text>
+<text x="1000.0" y="1303.5" font-size="12.5" text-anchor="middle" fill="#5b6475">เล็ก/จุดเดียว → 4</text>
+<text x="1000.0" y="1320.5" font-size="12.5" text-anchor="middle" fill="#5b6475">หลายจุด/บริเวณกว้าง → 3</text>
+<rect x="886" y="1247" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="1261.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b30</text>
+<rect x="880" y="1337" width="240" height="64" rx="12" fill="#f3f4f6" stroke="#9aa3b5" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="1000.0" y="1361.5" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ภาพซ้อนกัน · เฉพาะทาง ข</text>
+<text x="1000.0" y="1381.5" font-size="12.5" text-anchor="middle" fill="#5b6475">พิกเซลถูกครอบหลาย mask → นับ</text>
+<text x="1000.0" y="1398.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ระดับแย่สุดครั้งเดียว (3.7.2)</text>
+<rect x="886" y="1327" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="906" y="1341.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b31</text>
+<rect x="1150" y="825" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="860.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">เสา (รวมตอม่อ)</text>
+<text x="1270.0" y="880.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 · เกณฑ์ RC</text>
+<rect x="1156" y="815" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="829.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b32</text>
+<rect x="1150" y="905" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="940.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">คาน (ทุกชนิด)</text>
+<text x="1270.0" y="960.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 · คานหลักใช้เกณฑ์ PC</text>
+<rect x="1156" y="895" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="909.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b33</text>
+<rect x="1150" y="985" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="1020.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">หัวเสา</text>
+<text x="1270.0" y="1040.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 9 · เกณฑ์ RC</text>
+<rect x="1156" y="975" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="989.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b34</text>
+<rect x="1150" y="1065" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="1100.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">พื้น</text>
+<text x="1270.0" y="1120.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 9</text>
+<rect x="1156" y="1055" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="1069.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b35</text>
+<rect x="1150" y="1145" width="240" height="68" rx="12" fill="#e7f6ec" stroke="#2e9e5b" stroke-width="2.4"/>
+<text x="1270.0" y="1180.0" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ราว</text>
+<text x="1270.0" y="1200.0" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 5 · BMMS ระดับเชิงคุณภาพ</text>
+<rect x="1156" y="1135" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="1176" y="1149.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b36</text>
+<rect x="30" y="1480" width="530" height="96" rx="12" fill="#dff3f3" stroke="#0f8b8d" stroke-width="2.4"/>
+<text x="295.0" y="1516.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">EHI ต่อชนิดชิ้นส่วน (ทาง ก)</text>
+<text x="295.0" y="1536.5" font-size="12.5" text-anchor="middle" fill="#5b6475">L_e = ระดับแย่สุดของทุกรายการ ทุกภาพ (ไม่พบความเสียหาย = 5)</text>
+<text x="295.0" y="1553.5" font-size="12.5" text-anchor="middle" fill="#5b6475">EHI = 100 × C[L_e]  → 100 / 83 / 67 / 33 / 17</text>
+<rect x="36" y="1470" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="56" y="1484.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b37</text>
+<rect x="30" y="1610" width="530" height="84" rx="12" fill="#dff3f3" stroke="#0f8b8d" stroke-width="2.4"/>
+<text x="295.0" y="1640.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">T-BHI = Σ q·W·EHI ÷ Σ q·W</text>
+<text x="295.0" y="1660.5" font-size="12.5" text-anchor="middle" fill="#5b6475">q = สัดส่วนพื้นที่ชิ้นส่วนที่ตรวจพบ (3.3)</text>
+<text x="295.0" y="1677.5" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 / 10 / 9 / 9 / 5 (Pellegrino 2011)</text>
+<rect x="36" y="1600" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="56" y="1614.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b38</text>
+<rect x="30" y="1728" width="530" height="112" rx="12" fill="#dff3f3" stroke="#0f8b8d" stroke-width="2.4"/>
+<text x="295.0" y="1764.0" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">สถานะ + กฎบังคับ + ความมั่นใจ</text>
+<text x="295.0" y="1784.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ช่วงคะแนน 100 / 90 / 70 / 50 / 30 → ดีมาก…วิบัติ</text>
+<text x="295.0" y="1801.0" font-size="12.5" text-anchor="middle" fill="#5b6475">พบระดับ 2/1/0 ในคาน เสา หัวเสา → ไม่ดีกว่า ชำรุด/วิกฤต/วิบัติ</text>
+<text x="295.0" y="1818.0" font-size="12.5" text-anchor="middle" fill="#5b6475">รายงานระดับแย่สุดคู่ EHI · ไม่ครบชิ้นส่วนหลัก</text>
+<rect x="36" y="1718" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="56" y="1732.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b39</text>
+<rect x="870" y="1480" width="530" height="96" rx="12" fill="#ece6fb" stroke="#6b4fd4" stroke-width="2.4"/>
+<text x="1135.0" y="1516.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">EHI ต่อชนิดชิ้นส่วน (ทาง ข)</text>
+<text x="1135.0" y="1536.5" font-size="12.5" text-anchor="middle" fill="#5b6475">y_e(k) = สัดส่วนพื้นที่ระดับ k ต่อภาพ → เฉลี่ยข้ามภาพ (3.1, 3.2)</text>
+<text x="1135.0" y="1553.5" font-size="12.5" text-anchor="middle" fill="#5b6475">EHI = 100 × Σ C_k · y_e(k)</text>
+<rect x="876" y="1470" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="896" y="1484.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b40</text>
+<rect x="870" y="1610" width="530" height="84" rx="12" fill="#ece6fb" stroke="#6b4fd4" stroke-width="2.4"/>
+<text x="1135.0" y="1640.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">T-BHI = Σ q·W·EHI ÷ Σ q·W</text>
+<text x="1135.0" y="1660.5" font-size="12.5" text-anchor="middle" fill="#5b6475">q = สัดส่วนพื้นที่ชิ้นส่วนที่ตรวจพบ (3.3)</text>
+<text x="1135.0" y="1677.5" font-size="12.5" text-anchor="middle" fill="#5b6475">W = 10 / 10 / 9 / 9 / 5 (Pellegrino 2011)</text>
+<rect x="876" y="1600" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="896" y="1614.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b41</text>
+<rect x="870" y="1728" width="530" height="112" rx="12" fill="#ece6fb" stroke="#6b4fd4" stroke-width="2.4"/>
+<text x="1135.0" y="1764.0" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">สถานะ + กฎบังคับ + ความมั่นใจ</text>
+<text x="1135.0" y="1784.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ช่วงคะแนน 100 / 90 / 70 / 50 / 30 → ดีมาก…วิบัติ</text>
+<text x="1135.0" y="1801.0" font-size="12.5" text-anchor="middle" fill="#5b6475">พบระดับ 2/1/0 ในคาน เสา หัวเสา → ไม่ดีกว่า ชำรุด/วิกฤต/วิบัติ</text>
+<text x="1135.0" y="1818.0" font-size="12.5" text-anchor="middle" fill="#5b6475">รายงานระดับแย่สุดคู่ EHI · ไม่ครบชิ้นส่วนหลัก</text>
+<rect x="876" y="1718" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="896" y="1732.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b42</text>
+<rect x="445" y="1940" width="540" height="90" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2.4"/>
+<text x="715.0" y="1973.5" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">เปรียบเทียบ ทาง ก กับ ทาง ข</text>
+<text x="715.0" y="1993.5" font-size="12.5" text-anchor="middle" fill="#5b6475">ผลต่อชนิด · T-BHI · สถานะ ของสองทางคู่กัน</text>
+<text x="715.0" y="2010.5" font-size="12.5" text-anchor="middle" fill="#5b6475">แล้วเทียบวิศวกร 3 ชั้น: ชิ้นส่วน · ระดับ · T-BHI/สถานะ</text>
+<rect x="451" y="1930" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="471" y="1944.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b43</text>
+<rect x="525" y="2075" width="380" height="70" rx="12" fill="#efe8fb" stroke="#7c4dca" stroke-width="2.4"/>
+<text x="715.0" y="2107.0" font-size="16.5" font-weight="700" text-anchor="middle" fill="#1f2937">เล่มสมบูรณ์ + นำเสนอ</text>
+<text x="715.0" y="2127.0" font-size="12.5" text-anchor="middle" fill="#5b6475">ปลายมีนาคม 2570</text>
+<rect x="531" y="2065" width="40" height="20" rx="10" fill="#1f2937"/>
+<text x="551" y="2079.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Consolas, monospace">b44</text>
+<rect x="695.0" y="150.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="164.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j01</text>
+<rect x="695.0" y="260.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="274.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j02</text>
+<rect x="695.0" y="391.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="405.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j03</text>
+<rect x="380.0" y="446.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="400.0" y="460.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j04</text>
+<rect x="1010.0" y="446.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1030.0" y="460.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j05</text>
+<rect x="695.0" y="533.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="547.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j06</text>
+<rect x="695.0" y="641.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="655.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j07</text>
+<rect x="695.0" y="737.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="751.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j08</text>
+<rect x="560.0" y="840.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="580.0" y="854.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j09</text>
+<rect x="830.0" y="840.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="850.0" y="854.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j10</text>
+<rect x="196.0" y="650.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="216.0" y="664.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j11</text>
+<rect x="342.0" y="650.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="362.0" y="664.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j12</text>
+<rect x="1048.0" y="650.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1068.0" y="664.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j13</text>
+<rect x="1182.0" y="650.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1202.0" y="664.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j14</text>
+<rect x="140.0" y="763.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="160.0" y="777.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j15</text>
+<rect x="410.0" y="763.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="430.0" y="777.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j16</text>
+<rect x="980.0" y="763.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1000.0" y="777.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j17</text>
+<rect x="1250.0" y="763.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1270.0" y="777.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j18</text>
+<rect x="140.0" y="1322.5" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="160.0" y="1337.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j19</text>
+<rect x="410.0" y="1378.5" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="430.0" y="1393.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j20</text>
+<rect x="980.0" y="1416.5" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1000.0" y="1431.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j21</text>
+<rect x="1250.0" y="1322.5" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1270.0" y="1337.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j22</text>
+<rect x="275.0" y="1583.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="295.0" y="1597.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j23</text>
+<rect x="275.0" y="1701.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="295.0" y="1715.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j24</text>
+<rect x="1115.0" y="1583.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1135.0" y="1597.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j25</text>
+<rect x="1115.0" y="1701.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1135.0" y="1715.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j26</text>
+<rect x="275.0" y="1860.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="295.0" y="1874.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j27</text>
+<rect x="1115.0" y="1860.0" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="1135.0" y="1874.5" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j28</text>
+<rect x="695.0" y="2042.5" width="40" height="20" rx="10" fill="#fff" stroke="#3d4560" stroke-width="1.6"/>
+<text x="715.0" y="2057.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#3d4560" font-family="Consolas, monospace">j29</text>
+<rect x="593" y="899" width="244" height="501" rx="12" fill="#fff" stroke="#cfd5e2"/>
+<text x="603" y="925" font-size="14" font-weight="700" fill="#1f2937">คำอธิบายสัญลักษณ์</text>
+<text x="603" y="944" font-size="12.5" font-weight="400" fill="#5b6475">bNN = กล่อง (44)</text>
+<text x="603" y="963" font-size="12.5" font-weight="400" fill="#5b6475">jNN = จุดต่อ/ลูกศร (29)</text>
+<text x="603" y="982" font-size="12.5" font-weight="400" fill="#5b6475">gNN = กรอบเส้นประของกลุ่ม (5)</text>
+<text x="603" y="1020" font-size="14" font-weight="700" fill="#1f2937">สีกล่อง</text>
+<text x="603" y="1039" font-size="12.5" font-weight="400" fill="#5b6475">เขียว = ประเภทชิ้นส่วน (5)</text>
+<text x="603" y="1058" font-size="12.5" font-weight="400" fill="#5b6475">ส้ม = ประเภทความเสียหาย (6)</text>
+<text x="603" y="1077" font-size="12.5" font-weight="400" fill="#5b6475">น้ำเงิน = ขั้นตอนประมวลผล</text>
+<text x="603" y="1096" font-size="12.5" font-weight="400" fill="#5b6475">ขอบแดง = Crack (ต่อเลเซอร์)</text>
+<text x="603" y="1134" font-size="14" font-weight="700" fill="#1f2937">สองทาง</text>
+<text x="603" y="1153" font-size="12.5" font-weight="400" fill="#5b6475">ก = หลักค่าต่ำสุด (BMMS)</text>
+<text x="603" y="1172" font-size="12.5" font-weight="400" fill="#5b6475">ข = ถ่วงสัดส่วนพื้นที่</text>
+<text x="603" y="1191" font-size="12.5" font-weight="400" fill="#5b6475">    (AASHTO + Pellegrino)</text>
+<text x="603" y="1229" font-size="12.5" font-weight="400" fill="#5b6475">ที่มา: เล่ม v5 หัวข้อ 2.1 2.2</text>
+<text x="603" y="1248" font-size="12.5" font-weight="400" fill="#5b6475">2.6 3.4–3.8 (เลขในกล่อง = หัวข้อ)</text>
+<text x="603" y="1286" font-size="14" font-weight="700" fill="#1f2937">v5 ต่างจากแนวทางล่าสุด</text>
+<text x="603" y="1305" font-size="12.5" font-weight="400" fill="#5b6475">รอยวัดไม่ได้: v5 = ระดับ 3</text>
+<text x="603" y="1324" font-size="12.5" font-weight="400" fill="#5b6475">ล่าสุด: คาน PC = 2 · RC = ส่งตรวจ</text>
+<text x="603" y="1343" font-size="12.5" font-weight="400" fill="#5b6475">Rust_Stain ติดเหล็กโผล่:</text>
+<text x="603" y="1362" font-size="12.5" font-weight="400" fill="#5b6475">v5 = ดันเป็น 2 · ล่าสุด = ระดับ</text>
+<text x="603" y="1381" font-size="12.5" font-weight="400" fill="#5b6475">แย่สุดของเหล็กโผล่</text>
+<text x="24" y="2201" font-size="12.5" fill="#5b6475">จัดตามเล่ม Preproject v5 · 9 ธ.ค. 2569 · รหัส b = กล่อง, j = จุดต่อ (ลูกศร), g = กลุ่ม · ถอดจากเล่มโดยไม่ได้เทียบกับ v11</text>
+</svg>
