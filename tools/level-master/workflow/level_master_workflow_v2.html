@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>Level Master Workflow v2</title>
+<style>
+@page{size:A4;margin:11mm}
+*{box-sizing:border-box}
+body{font-family:"Leelawadee UI","Tahoma",sans-serif;font-size:9.2pt;color:#1b1f23;margin:0;line-height:1.32}
+h1{font-size:16pt;margin:0 0 1.5mm}
+.sub{color:#555;font-size:8.6pt;margin-bottom:3mm}
+.flow{display:flex;flex-direction:column}
+.box{border:1.4px solid #2f5d50;border-radius:6px;padding:1.6mm 3mm;background:#f2f8f5}
+.rust{background:#fdeee6;border-color:#c05621}
+.model{background:#fff6e0;border-color:#b7791f}
+.code{background:#eaf1fb;border-color:#2b6cb0}
+.out{background:#e6f4ea;border-color:#2f855a}
+.todo{border-style:dashed}
+.arrow{text-align:center;font-size:12pt;line-height:1;color:#555;height:3.6mm}
+.tag{display:inline-block;font-size:7.8pt;padding:0 2mm;border-radius:8px;color:#fff;margin-right:1.5mm}
+.t-r{background:#c05621}.t-m{background:#b7791f}.t-c{background:#2b6cb0}.t-i{background:#2f5d50}
+.st{float:right;font-size:7.8pt;font-weight:bold}
+.st.ok{color:#2f855a}.st.no{color:#c53030}
+.row{display:flex;gap:3mm}.row>.box{flex:1}
+ul{margin:.8mm 0 0 4.5mm;padding:0}li{margin:.2mm 0}
+.note{margin-top:3mm;border-top:1px solid #bbb;padding-top:2mm;font-size:8.6pt}
+code{font-family:Consolas,monospace;font-size:8.2pt;background:#eee;padding:0 1mm;border-radius:2px}
+</style></head><body>
+<h1>Level Master — ลำดับการทำงาน (ฉบับใหม่ มีตัวตรวจจับ Rust)</h1>
+<div class="sub">Constistant · อ้างอิง main 1c692da + crate <code>tools/level-mark-detector</code> (branch wa/pipeline-fixes-2026-12-11, commit ในเครื่อง ยังไม่ push) · วา 11 ธ.ค. 2569</div>
+
+<div class="flow">
+<div class="box"><span class="tag t-i">เข้า</span><b>One-click pipeline</b> → จัดหน้า (routing) ได้ ประเภทหน้า + ชื่อหน้า/ชื่อแปลน ของทุกหน้า</div>
+<div class="arrow">▼</div>
+
+<div class="box code"><span class="tag t-c">โค้ด JS</span><b>1. เลือกหน้า</b> สูงสุด 8 หน้า: รูปด้าน/รูปตัด (<code>arch_elevation_section</code>) → ตารางเสา/รูปตัดบันได (<code>schedule_column</code> <code>detail_column</code> <code>detail_stair</code>) → แปลนโครงสร้าง<span class="st ok">มีบน main</span></div>
+<div class="arrow">▼</div>
+
+<div class="row">
+<div class="box rust"><span class="tag t-r">Rust</span><b>2ก. ตัวตรวจจับ ▽ (หน้า section / detail)</b><span class="st ok">สร้างแล้ว · เทสต์สังเคราะห์ 9/9</span>
+<ul><li>อินพุต: ภาพหน้า (PNG/JPG)</li>
+<li>▽ เส้นขอบ: หาพื้นที่โปร่งสามเหลี่ยมที่ถูกล้อม (ติดเส้นระดับยาวก็จับได้)</li>
+<li>▽ ทึบ: ตัดเส้นบาง ≤2px ก่อน แล้วหาก้อนสามเหลี่ยม</li>
+<li>ทิ้ง: ▲ สี่เหลี่ยม วงกลม</li>
+<li>ออก: ตำแหน่ง ขนาด ปลายแหลม <code>label_box</code> คะแนน</li></ul></div>
+<div class="box rust"><span class="tag t-r">Rust</span><b>2ข. เชื่อมกับชื่อหน้า</b> (<code>page.rs</code>)<span class="st ok">สร้างแล้ว</span>
+<ul><li>manifest: เลขหน้า · ภาพ · ชื่อหน้า · ประเภท</li>
+<li>ชื่อบอกชั้นเอง → ▽ ทุกตัวได้ชั้นนั้น (ชั้นที่ 3→F3 · ใต้ดิน→B1 · หลังคา→RF · ชั้นลอย 2→F2M)</li>
+<li>ชื่อไม่บอกชั้น (รูปตัด A-A, ชั้นล่าง) → <b>unassigned</b> ไม่เดา</li></ul></div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="box model todo"><span class="tag t-m">โมเดล/OCR</span><b>3. อ่านตัวเลขที่ <code>label_box</code> ของแต่ละ ▽</b> (+x.xx) พร้อมป้ายข้อความ ถ้ามี — ตัดภาพเล็กแทนส่งทั้งหน้า<span class="st no">ยังไม่ได้ทำ</span>
+<ul><li>คัดลอกตามที่พิมพ์ ห้ามแปลงหน่วย/คำนวณ</li><li>หน้ารูปตัด: ป้ายบอกชั้น ("ระดับพื้นชั้น 2") ผูกชั้นให้ ▽ แต่ละตัว</li></ul></div>
+<div class="arrow">▼</div>
+
+<div class="row">
+<div class="box code"><span class="tag t-c">โค้ด JS</span><b>4ก. ▽ + ป้ายชั้น</b><span class="st ok">main</span>
+<ul><li>ชั้น = ชั้นจากป้าย · โมเดลใส่ชั้นให้เองทั้งที่ป้ายไม่มีข้อความ → ทิ้ง</li></ul></div>
+<div class="box code"><span class="tag t-c">โค้ด JS</span><b>4ข. เลขเปล่าในแปลน ↔ ชื่อแปลน</b><span class="st ok">main</span>
+<ul><li>ทุกเลขค่าเดียว (≤5 มม.) → ใช้ · หลายค่า → ไม่ใช้ เก็บเป็นหลักฐาน</li></ul></div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="box code"><span class="tag t-c">โค้ด JS</span><b>5. แปลงหน่วย + รวมข้ามหน้า</b> mm/cm→เมตร · ไม่มีหน่วยและ ≥100 → ปฏิเสธ · ชั้นเดียวกันต่างกัน >5 มม. = <b>ขัดกัน</b> ตัดชั้นนั้น · ไม่เหลือ = absent<span class="st ok">main</span></div>
+<div class="arrow">▼</div>
+
+<div class="box code"><span class="tag t-c">โค้ด JS</span><b>6. เลือกแหล่ง</b> ไฟล์ level master จากคน ชนะผลที่อ่านได้เสมอ<span class="st ok">main</span></div>
+<div class="arrow">▼</div>
+
+<div class="box out"><span class="tag t-i">ออก</span><b>run.level_check</b> → “ชั้นอาคาร: …” บน Confidence Gate · รูปเดียวกับ spec §4b (<code>level.floors[]</code>) · ไม่แตะผล L1/L2/L3</div>
+</div>
+
+<div class="note"><b>สถานะ:</b> ขั้น 2ก 2ข สร้างและทดสอบด้วยภาพสังเคราะห์แล้ว <b>ยังไม่เคยรันกับหน้าแบบจริง</b> · ขั้น 3 ยังไม่ทำ และยังไม่ได้ต่อ Rust เข้า pipeline (ขั้น 1 → 2 → 3 → 4) · ค่าที่เก็บเป็นระดับสัมบูรณ์ ไม่ใช่ความสูงชั้น · รหัสชั้น GF กับ F1 ยังไม่ตัดสิน<br>
+<span class="tag t-r">Rust</span> ตัวตรวจจับใหม่ · <span class="tag t-m">โมเดล/OCR</span> อ่านตัวเลข · <span class="tag t-c">โค้ด JS</span> ที่มีบน main · กรอบเส้นประ = ยังไม่ทำ</div>
+</body></html>

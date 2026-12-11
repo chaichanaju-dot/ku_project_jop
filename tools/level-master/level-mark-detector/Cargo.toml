@@ -1,0 +1,13 @@
+[package]
+name = "level-mark-detector"
+version = "0.1.0"
+edition = "2021"
+description = "Detects downward-triangle level marks (▽) on section/detail drawing pages"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
